@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stillness — Patience & Task Initiation</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font for clean legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind dark mode using the 'class' strategy
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slatebg: {
+              dark: '#0f172a',
+              card: '#1e293b',
+              light: '#f8fafc',
+              cardlight: '#ffffff',
+            },
+            calm: {
+              teal: '#2dd4bf',
+              tealDark: '#0d9488',
+              indigo: '#818cf8',
+              indigoDark: '#4f46e5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth theme transitions */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Animated Breathing Circle */
+    .breath-circle {
+      transition-property: transform, opacity, box-shadow;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    /* Subtle pulse for Stillness Stare dot */
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .stare-pulse {
+      animation: gentlePulse 4s ease-in-out infinite;
+    }
+
+    /* Progress ring stroke transition */
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.1s linear;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Prevent accidental text selection on Hold button & Reaction box */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Fade-in animation for view switching */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-teal-400 to-indigo-500 flex items-center justify-center shadow-sm">
+          <div class="w-3 h-3 rounded-full bg-white/90"></div>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight leading-none">Stillness</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">Pause, regulate, then start.</p>
+        </div>
+      </div>
+
+      <!-- Dark / Light Mode Toggle -->
+      <button
+        id="themeToggle"
+        type="button"
+        aria-label="Toggle dark or light mode"
+        class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+      >
+        <span id="themeIcon" class="text-sm" aria-hidden="true">☀️</span>
+        <span id="themeLabel">Light Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Primary Section Tabs -->
+    <nav class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-6 sm:mb-8" aria-label="Main sections">
+      <button
+        id="tabSection1"
+        type="button"
+        class="tab-btn py-2.5 px-3 rounded-xl text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm"
+      >
+        1. Calm &amp; Patience Training
+      </button>
+      <button
+        id="tabSection2"
+        type="button"
+        class="tab-btn py-2.5 px-3 rounded-xl text-sm font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+      >
+        2. Pause &amp; Start (Tasks)
+      </button>
+    </nav>
+
+    <!-- ================================================================
+         SECTION 1: CALM, FOCUS & PATIENCE TRAINING
+         ================================================================ -->
+    <section id="section1" class="fade-in">
+      <!-- Sub-mode switcher -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button data-sub="breathing" class="sub-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-teal-600 text-white shadow-sm">
+          Breathing
+        </button>
+        <button data-sub="reaction" class="sub-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          Reaction Time
+        </button>
+        <button data-sub="patience" class="sub-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          Patience Exercises
+        </button>
+      </div>
+
+      <!-- ---------- SUB-MODE 1A: BREATHING EXERCISES ---------- -->
+      <div id="sub-breathing" class="sub-panel bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm fade-in">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-xl font-semibold">Guided Breathing</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Select your saved difficulty level and session length.</p>
+          </div>
+          <!-- Remaining Time Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 self-start md:self-auto">
+            <span class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Time Left</span>
+            <span id="breathTimeLeft" class="text-lg font-semibold tabular-nums">01:00</span>
+          </div>
+        </div>
+
+        <!-- Level & Duration Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <!-- Saved Levels -->
+          <div>
+            <label class="block text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Level (auto-saved)
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-level="easy" class="breath-level-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-300">
+                Easy
+                <span class="block text-[10px] opacity-75 mt-0.5">4s / 4s</span>
+              </button>
+              <button data-level="moderate" class="breath-level-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600">
+                Moderate
+                <span class="block text-[10px] opacity-75 mt-0.5">4 / 4 / 4</span>
+              </button>
+              <button data-level="hard" class="breath-level-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600">
+                Hard
+                <span class="block text-[10px] opacity-75 mt-0.5">4 / 7 / 8</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Duration Picker -->
+          <div>
+            <label class="block text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Duration (minutes)
+            </label>
+            <div class="grid grid-cols-4 gap-2">
+              <button data-mins="1" class="breath-min-btn py-2.5 rounded-xl text-sm font-medium border transition-all cursor-pointer border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">1m</button>
+              <button data-mins="2" class="breath-min-btn py-2.5 rounded-xl text-sm font-medium border transition-all cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600">2m</button>
+              <button data-mins="3" class="breath-min-btn py-2.5 rounded-xl text-sm font-medium border transition-all cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600">3m</button>
+              <button data-mins="5" class="breath-min-btn py-2.5 rounded-xl text-sm font-medium border transition-all cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600">5m</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Breathing Circle Stage -->
+        <div class="flex flex-col items-center justify-center py-6 sm:py-10">
+          <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+            <!-- Outer guide ring -->
+            <div class="absolute inset-0 rounded-full border border-dashed border-slate-300 dark:border-slate-700"></div>
+            <!-- Animated circle -->
+            <div id="breathCircle" class="breath-circle w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-teal-400/80 to-indigo-500/80 shadow-lg shadow-teal-500/20 flex items-center justify-center">
+              <span id="breathPhaseCount" class="text-2xl sm:text-3xl font-semibold text-white tabular-nums"></span>
+            </div>
+          </div>
+          <p id="breathInstruction" class="mt-6 text-lg sm:text-xl font-medium text-slate-800 dark:text-slate-100">Ready when you are</p>
+          <p id="breathSubHint" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Inhale 4s • Exhale 4s</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center justify-center gap-3 mt-2">
+          <button id="breathStartBtn" type="button" class="px-6 py-3 rounded-xl font-medium bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition-colors cursor-pointer">
+            Start
+          </button>
+          <button id="breathPauseBtn" type="button" class="hidden px-6 py-3 rounded-xl font-medium bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition-colors cursor-pointer">
+            Pause
+          </button>
+          <button id="breathResetBtn" type="button" class="px-5 py-3 rounded-xl font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/70 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- ---------- SUB-MODE 1B: REACTION TIME TRAINER ---------- -->
+      <div id="sub-reaction" class="sub-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm fade-in">
+        <div class="mb-6">
+          <h2 class="text-xl font-semibold">Reaction Time Trainer</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Wait calmly for the screen to turn green, then click as fast as you can. Clicking early resets the round.</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="p-3 sm:p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-center">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Current</span>
+            <span id="rxCurrent" class="block text-lg sm:text-2xl font-semibold mt-1 tabular-nums">-- ms</span>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-center">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Best</span>
+            <span id="rxBest" class="block text-lg sm:text-2xl font-semibold mt-1 text-teal-600 dark:text-teal-400 tabular-nums">-- ms</span>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-center">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Avg (Last 5)</span>
+            <span id="rxAvg" class="block text-lg sm:text-2xl font-semibold mt-1 text-indigo-600 dark:text-indigo-400 tabular-nums">-- ms</span>
+          </div>
+        </div>
+
+        <!-- Interactive Reaction Area -->
+        <div
+          id="rxBox"
+          role="button"
+          tabindex="0"
+          class="no-select w-full h-56 sm:h-64 rounded-2xl flex flex-col items-center justify-center text-center px-6 cursor-pointer transition-colors duration-150 bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-slate-300 dark:border-slate-700"
+        >
+          <span id="rxTitle" class="text-2xl sm:text-3xl font-semibold text-slate-800 dark:text-slate-100">Click to Start</span>
+          <span id="rxSubtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-2">Train calm readiness and impulse control</span>
+        </div>
+
+        <div class="flex justify-end mt-4">
+          <button id="rxClearStats" type="button" class="text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 underline cursor-pointer">
+            Reset saved stats
+          </button>
+        </div>
+      </div>
+
+      <!-- ---------- SUB-MODE 1C: PATIENCE EXERCISES ---------- -->
+      <div id="sub-patience" class="sub-panel hidden space-y-6 fade-in">
+        <!-- Card 1: Stillness Stare -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-xl font-semibold">Stillness Stare (Do Nothing)</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Keep your focus on the dot. Avoid clicking, moving too much, or switching tabs.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button data-stare="30" class="stare-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-300">30s</button>
+              <button data-stare="60" class="stare-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">1m</button>
+              <button data-stare="120" class="stare-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">2m</button>
+              <button data-stare="180" class="stare-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">3m</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center justify-center py-6 bg-slate-50 dark:bg-slate-950/60 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div id="stareRing" class="w-32 h-32 rounded-full border-2 border-teal-500/40 flex items-center justify-center mb-4">
+              <div id="stareDot" class="w-6 h-6 rounded-full bg-teal-500 dark:bg-teal-400 stare-pulse"></div>
+            </div>
+            <span id="stareTime" class="text-2xl font-semibold tabular-nums">00:30</span>
+            <p id="stareStatus" class="text-sm text-slate-500 dark:text-slate-400 mt-1 text-center px-4">Press Start, then rest your hands and just watch.</p>
+            <div class="flex gap-3 mt-5">
+              <button id="stareStartBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-teal-600 hover:bg-teal-500 text-white transition-colors cursor-pointer">
+                Start
+              </button>
+              <button id="stareResetBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Slow Hold Button -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-xl font-semibold">Slow Hold Challenge</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Press and smoothly hold the button until the ring fills completely. Letting go early resets it.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button data-hold="10" class="hold-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">10s</button>
+              <button data-hold="20" class="hold-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">20s</button>
+              <button data-hold="30" class="hold-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">30s</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center justify-center py-6">
+            <div class="relative w-40 h-40 flex items-center justify-center">
+              <!-- SVG Progress Ring -->
+              <svg class="w-40 h-40 absolute inset-0" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" fill="none" class="text-slate-200 dark:text-slate-800" />
+                <circle id="holdProgressCircle" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="8" fill="none"
+                  stroke-linecap="round"
+                  class="progress-ring__circle text-indigo-500 dark:text-indigo-400"
+                  stroke-dasharray="326.73"
+                  stroke-dashoffset="326.73"
+                />
+              </svg>
+              <!-- Hold Target Button -->
+              <button
+                id="holdBtn"
+                type="button"
+                class="no-select w-28 h-28 rounded-full bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-medium text-sm flex flex-col items-center justify-center shadow-md transition-transform cursor-pointer"
+              >
+                <span id="holdBtnText">Hold Me</span>
+                <span id="holdBtnTimer" class="text-xs opacity-80 mt-0.5 tabular-nums">10.0s</span>
+              </button>
+            </div>
+            <p id="holdStatus" class="text-sm text-slate-500 dark:text-slate-400 mt-4 text-center">Press and keep holding steadily.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: PAUSE & START (TASK INITIATION & BREAKDOWN)
+         ================================================================ -->
+    <section id="section2" class="hidden fade-in">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm">
+
+        <!-- VIEW 2A: TASK INPUT -->
+        <div id="taskViewInput">
+          <h2 class="text-xl font-semibold">Pause &amp; Start</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-6">
+            Describe what you need to do. Before showing any steps, you'll take a short calm pause, then we'll break it into tiny 2-minute actions.
+          </p>
+
+          <label for="taskInput" class="block text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+            What do you need to do?
+          </label>
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="e.g., Wash the dishes, clean my room, finish homework..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+          />
+
+          <!-- Example Chips -->
+          <div class="flex flex-wrap items-center gap-2 mt-3 mb-6">
+            <span class="text-xs text-slate-500 dark:text-slate-400 mr-1">Try:</span>
+            <button type="button" class="task-chip px-3 py-1.5 rounded-xl text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
+              Wash the dishes
+            </button>
+            <button type="button" class="task-chip px-3 py-1.5 rounded-xl text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
+              Clean my room
+            </button>
+            <button type="button" class="task-chip px-3 py-1.5 rounded-xl text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
+              Finish homework
+            </button>
+            <button type="button" class="task-chip px-3 py-1.5 rounded-xl text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
+              Fold laundry
+            </button>
+          </div>
+
+          <!-- Inline Validation Message (no alert()) -->
+          <p id="taskError" class="hidden text-sm text-amber-600 dark:text-amber-400 mb-4"></p>
+
+          <!-- Wait Duration Choice -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="block text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Wait before starting</span>
+              <div class="inline-flex gap-2">
+                <button type="button" data-wait="30" class="task-wait-btn px-4 py-2 rounded-xl text-sm font-medium border cursor-pointer border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-300">
+                  30 seconds
+                </button>
+                <button type="button" data-wait="60" class="task-wait-btn px-4 py-2 rounded-xl text-sm font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                  60 seconds
+                </button>
+              </div>
+            </div>
+
+            <button
+              id="taskBeginBtn"
+              type="button"
+              class="px-7 py-3.5 rounded-2xl font-medium bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition-colors cursor-pointer self-start sm:self-end"
+            >
+              Begin
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 2B: WAITING EXERCISE (HIDES TASK STEPS) -->
+        <div id="taskViewWait" class="hidden flex flex-col items-center justify-center py-8 sm:py-12 text-center fade-in">
+          <p class="text-xs font-medium uppercase tracking-widest text-teal-600 dark:text-teal-400 mb-3">Pause Before You Start</p>
+          <div class="relative w-44 h-44 flex items-center justify-center mb-6">
+            <svg class="w-44 h-44 absolute inset-0" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="6" fill="none" class="text-slate-200 dark:text-slate-800" />
+              <circle id="taskWaitRing" cx="60" cy="60" r="52" stroke="currentColor" stroke-width="6" fill="none"
+                stroke-linecap="round"
+                class="progress-ring__circle text-teal-500 dark:text-teal-400"
+                stroke-dasharray="326.73"
+                stroke-dashoffset="0"
+              />
+            </svg>
+            <span id="taskWaitCount" class="text-4xl font-semibold tabular-nums">30</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-medium text-slate-800 dark:text-slate-100">Take a slow breath.</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-sm">
+            Don't rush into the task yet. Just pause for a moment—your tiny first step will appear when the timer finishes.
+          </p>
+          <button id="taskSkipWaitBtn" type="button" class="mt-6 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline cursor-pointer">
+            Skip wait &amp; show step now
+          </button>
+        </div>
+
+        <!-- VIEW 2C: ONE MICRO-STEP AT A TIME -->
+        <div id="taskViewSteps" class="hidden fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Current Task</span>
+              <h3 id="activeTaskTitle" class="text-lg font-semibold text-slate-900 dark:text-white"></h3>
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="toggleChecklistBtn" type="button" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+                View full list
+              </button>
+              <button id="newTaskBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 underline cursor-pointer">
+                New task
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mb-6">
+            <div id="stepProgressBar" class="h-full bg-gradient-to-r from-teal-500 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Active Single Step Card -->
+          <div id="singleStepCard" class="p-6 sm:p-8 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center">
+            <span id="stepCounter" class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-teal-500/10 text-teal-700 dark:text-teal-300 mb-4">
+              Step 1 of 6
+            </span>
+            <p id="currentStepText" class="text-xl sm:text-2xl font-medium text-slate-900 dark:text-white leading-snug max-w-lg mx-auto">
+              Walk over and clear just one small spot.
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">Just focus on this one tiny step. Nothing else matters right now.</p>
+
+            <button
+              id="doneStepBtn"
+              type="button"
+              class="mt-7 px-8 py-3.5 rounded-2xl font-medium bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition-colors cursor-pointer"
+            >
+              Done — Next Step
+            </button>
+          </div>
+
+          <!-- Full Checklist Drawer (hidden by default) -->
+          <div id="fullChecklistBox" class="hidden mt-5 p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <h4 class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">All Micro-Steps</h4>
+            <ul id="fullChecklist" class="space-y-2 text-sm"></ul>
+          </div>
+
+          <!-- Celebration View -->
+          <div id="taskCompleteCard" class="hidden p-8 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-center fade-in">
+            <div class="text-4xl mb-3" aria-hidden="true">🎉</div>
+            <h3 class="text-2xl font-semibold text-slate-900 dark:text-white">You did it!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-md mx-auto">
+              You paused, stayed patient, and finished every tiny step. Give yourself a second to appreciate that.
+            </p>
+            <button
+              id="celebrateNewTaskBtn"
+              type="button"
+              class="mt-6 px-6 py-3 rounded-xl font-medium bg-teal-600 hover:bg-teal-500 text-white shadow-sm transition-colors cursor-pointer"
+            >
+              Start Another Task
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-6 text-center text-xs text-slate-400 dark:text-slate-600">
+    Stillness — Built for calm focus, patience, and gentle task initiation. All progress stays on your device.
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- 1. THEME TOGGLE (DARK DEFAULT + LOCALSTORAGE) ----------
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          htmlEl.classList.remove('dark');
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Dark Mode';
+        } else {
+          htmlEl.classList.add('dark');
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Light Mode';
+        }
+        try { localStorage.setItem('stillness_theme', theme); } catch (e) {}
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem('stillness_theme') || 'dark'; } catch (e) { return 'dark'; }
+      })();
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = htmlEl.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+
+      // ---------- 2. MAIN TAB & SUB-MODE SWITCHING ----------
+      const tabSection1 = document.getElementById('tabSection1');
+      const tabSection2 = document.getElementById('tabSection2');
+      const section1 = document.getElementById('section1');
+      const section2 = document.getElementById('section2');
+
+      function switchMainTab(active) {
+        const activeClasses = ['bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm'];
+        const inactiveClasses = ['text-slate-600', 'dark:text-slate-400'];
+
+        if (active === 1) {
+          section1.classList.remove('hidden');
+          section2.classList.add('hidden');
+          tabSection1.classList.add(...activeClasses);
+          tabSection1.classList.remove(...inactiveClasses);
+          tabSection2.classList.remove(...activeClasses);
+          tabSection2.classList.add(...inactiveClasses);
+        } else {
+          section2.classList.remove('hidden');
+          section1.classList.add('hidden');
+          tabSection2.classList.add(...activeClasses);
+          tabSection2.classList.remove(...inactiveClasses);
+          tabSection1.classList.remove(...activeClasses);
+          tabSection1.classList.add(...inactiveClasses);
+        }
+      }
+
+      tabSection1.addEventListener('click', () => switchMainTab(1));
+      tabSection2.addEventListener('click', () => switchMainTab(2));
+
+      const subBtns = document.querySelectorAll('.sub-btn');
+      const subPanels = document.querySelectorAll('.sub-panel');
+
+      subBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-sub');
+          subBtns.forEach(b => {
+            b.className = 'sub-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+          });
+          btn.className = 'sub-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-teal-600 text-white shadow-sm';
+
+          subPanels.forEach(p => p.classList.add('hidden'));
+          document.getElementById('sub-' + target).classList.remove('hidden');
+        });
+      });
+
+      // Helper to format seconds as MM:SS
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      // ---------- 3. SUB-MODE 1A: BREATHING EXERCISES ----------
+      const BREATH_LEVELS = {
+        easy: { label: 'Inhale 4s • Exhale 4s', phases: [{ name: 'Inhale', secs: 4, scale: 1.75 }, { name: 'Exhale', secs: 4, scale: 1 }] },
+        moderate: { label: 'Inhale 4s • Hold 4s • Exhale 4s', phases: [{ name: 'Inhale', secs: 4, scale: 1.75 }, { name: 'Hold', secs: 4, scale: 1.75 }, { name: 'Exhale', secs: 4, scale: 1 }] },
+        hard: { label: 'Inhale 4s • Hold 7s • Exhale 8s', phases: [{ name: 'Inhale', secs: 4, scale: 1.75 }, { name: 'Hold', secs: 7, scale: 1.75 }, { name: 'Exhale', secs: 8, scale: 1 }] }
+      };
+
+      let breathLevel = (() => {
+        try { return localStorage.getItem('stillness_breath_level') || 'easy'; } catch (e) { return 'easy'; }
+      })();
+      let breathMinutes = 1;
+      let breathTotalLeft = 60;
+      let breathRunning = false;
+      let breathInterval = null;
+      let phaseIdx = 0;
+      let phaseSecLeft = 0;
+
+      const breathTimeLeftEl = document.getElementById('breathTimeLeft');
+      const breathCircle = document.getElementById('breathCircle');
+      const breathPhaseCount = document.getElementById('breathPhaseCount');
+      const breathInstruction = document.getElementById('breathInstruction');
+      const breathSubHint = document.getElementById('breathSubHint');
+      const breathStartBtn = document.getElementById('breathStartBtn');
+      const breathPauseBtn = document.getElementById('breathPauseBtn');
+      const breathResetBtn = document.getElementById('breathResetBtn');
+
+      function updateBreathLevelUI() {
+        document.querySelectorAll('.breath-level-btn').forEach(btn => {
+          const active = btn.getAttribute('data-level') === breathLevel;
+          btn.className = active
+            ? 'breath-level-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-300'
+            : 'breath-level-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600';
+        });
+        breathSubHint.textContent = BREATH_LEVELS[breathLevel].label;
+      }
+
+      function updateBreathMinUI() {
+        document.querySelectorAll('.breath-min-btn').forEach(btn => {
+          const active = Number(btn.getAttribute('data-mins')) === breathMinutes;
+          btn.className = active
+            ? 'breath-min-btn py-2.5 rounded-xl text-sm font-medium border transition-all cursor-pointer border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
+            : 'breath-min-btn py-2.5 rounded-xl text-sm font-medium border transition-all cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600';
+        });
+      }
+
+      function applyPhaseVisual(phase) {
+        breathInstruction.textContent = phase.name;
+        breathPhaseCount.textContent = phase.secs;
+        breathCircle.style.transitionDuration = `${phase.secs}s`;
+        breathCircle.style.transform = `scale(${phase.scale})`;
+      }
+
+      function resetBreath() {
+        clearInterval(breathInterval);
+        breathRunning = false;
+        breathTotalLeft = breathMinutes * 60;
+        breathTimeLeftEl.textContent = formatMMSS(breathTotalLeft);
+        breathInstruction.textContent = 'Ready when you are';
+        breathPhaseCount.textContent = '';
+        breathCircle.style.transitionDuration = '0.5s';
+        breathCircle.style.transform = 'scale(1)';
+        breathStartBtn.classList.remove('hidden');
+        breathStartBtn.textContent = 'Start';
+        breathPauseBtn.classList.add('hidden');
+        phaseIdx = 0;
+        phaseSecLeft = 0;
+      }
+
+      function startBreath() {
+        if (breathRunning) return;
+        breathRunning = true;
+        breathStartBtn.classList.add('hidden');
+        breathPauseBtn.classList.remove('hidden');
+
+        const phases = BREATH_LEVELS[breathLevel].phases;
+        if (phaseSecLeft <= 0) {
+          phaseSecLeft = phases[phaseIdx].secs;
+          applyPhaseVisual(phases[phaseIdx]);
+        }
+
+        breathInterval = setInterval(() => {
+          breathTotalLeft -= 1;
+          phaseSecLeft -= 1;
+          breathTimeLeftEl.textContent = formatMMSS(breathTotalLeft);
+
+          if (breathTotalLeft <= 0) {
+            clearInterval(breathInterval);
+            breathRunning = false;
+            breathInstruction.textContent = 'Session complete. Well done.';
+            breathPhaseCount.textContent = '✓';
+            breathCircle.style.transitionDuration = '0.6s';
+            breathCircle.style.transform = 'scale(1)';
+            breathPauseBtn.classList.add('hidden');
+            breathStartBtn.classList.remove('hidden');
+            breathStartBtn.textContent = 'Again';
+            breathTotalLeft = breathMinutes * 60;
+            phaseIdx = 0;
+            phaseSecLeft = 0;
+            return;
+          }
+
+          if (phaseSecLeft <= 0) {
+            phaseIdx = (phaseIdx + 1) % phases.length;
+            phaseSecLeft = phases[phaseIdx].secs;
+            applyPhaseVisual(phases[phaseIdx]);
+          } else {
+            breathPhaseCount.textContent = phaseSecLeft;
+          }
+        }, 1000);
+      }
+
+      function pauseBreath() {
+        clearInterval(breathInterval);
+        breathRunning = false;
+        breathInstruction.textContent = 'Paused';
+        breathPauseBtn.classList.add('hidden');
+        breathStartBtn.classList.remove('hidden');
+        breathStartBtn.textContent = 'Resume';
+      }
+
+      document.querySelectorAll('.breath-level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          breathLevel = btn.getAttribute('data-level');
+          try { localStorage.setItem('stillness_breath_level', breathLevel); } catch (e) {}
+          updateBreathLevelUI();
+          resetBreath();
+        });
+      });
+
+      document.querySelectorAll('.breath-min-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          breathMinutes = Number(btn.getAttribute('data-mins'));
+          updateBreathMinUI();
+          resetBreath();
+        });
+      });
+
+      breathStartBtn.addEventListener('click', startBreath);
+      breathPauseBtn.addEventListener('click', pauseBreath);
+      breathResetBtn.addEventListener('click', resetBreath);
+
+      updateBreathLevelUI();
+      updateBreathMinUI();
+      resetBreath();
+
+      // ---------- 4. SUB-MODE 1B: REACTION TIME TRAINER ----------
+      const rxBox = document.getElementById('rxBox');
+      const rxTitle = document.getElementById('rxTitle');
+      const rxSubtitle = document.getElementById('rxSubtitle');
+      const rxCurrent = document.getElementById('rxCurrent');
+      const rxBest = document.getElementById('rxBest');
+      const rxAvg = document.getElementById('rxAvg');
+      const rxClearStats = document.getElementById('rxClearStats');
+
+      let rxState = 'idle'; // idle | waiting | ready | result | early
+      let rxTimer = null;
+      let rxStartTime = 0;
+
+      let rxHistory = (() => {
+        try { return JSON.parse(localStorage.getItem('stillness_rx_history') || '[]'); } catch (e) { return []; }
+      })();
+      let rxBestVal = (() => {
+        try { return Number(localStorage.getItem('stillness_rx_best')) || null; } catch (e) { return null; }
+      })();
+
+      function renderRxStats(latest) {
+        rxCurrent.textContent = latest !== undefined ? `${latest} ms` : '-- ms';
+        rxBest.textContent = rxBestVal !== null ? `${rxBestVal} ms` : '-- ms';
+        if (rxHistory.length > 0) {
+          const avg = Math.round(rxHistory.reduce((a, b) => a + b, 0) / rxHistory.length);
+          rxAvg.textContent = `${avg} ms`;
+        } else {
+          rxAvg.textContent = '-- ms';
+        }
+      }
+      renderRxStats();
+
+      function setRxVisual(mode, title, subtitle) {
+        rxTitle.textContent = title;
+        rxSubtitle.textContent = subtitle;
+        rxBox.className = 'no-select w-full h-56 sm:h-64 rounded-2xl flex flex-col items-center justify-center text-center px-6 cursor-pointer transition-colors duration-150 ';
+        if (mode === 'waiting') {
+          rxBox.className += 'bg-amber-600 text-white';
+          rxTitle.className = 'text-2xl sm:text-3xl font-semibold text-white';
+          rxSubtitle.className = 'text-sm text-amber-100 mt-2';
+        } else if (mode === 'ready') {
+          rxBox.className += 'bg-emerald-500 text-white';
+          rxTitle.className = 'text-3xl sm:text-4xl font-bold text-white';
+          rxSubtitle.className = 'text-sm text-emerald-50 mt-2';
+        } else if (mode === 'early') {
+          rxBox.className += 'bg-rose-600/90 text-white';
+          rxTitle.className = 'text-2xl sm:text-3xl font-semibold text-white';
+          rxSubtitle.className = 'text-sm text-rose-100 mt-2';
+        } else {
+          rxBox.className += 'bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-slate-300 dark:border-slate-700';
+          rxTitle.className = 'text-2xl sm:text-3xl font-semibold text-slate-800 dark:text-slate-100';
+          rxSubtitle.className = 'text-sm text-slate-500 dark:text-slate-400 mt-2';
+        }
+      }
+
+      function handleRxInteract() {
+        if (rxState === 'idle' || rxState === 'result' || rxState === 'early') {
+          rxState = 'waiting';
+          setRxVisual('waiting', 'Wait for green...', 'Stay calm and keep your finger ready.');
+          const delay = 1500 + Math.random() * 3000;
+          rxTimer = setTimeout(() => {
+            rxState = 'ready';
+            rxStartTime = performance.now();
+            setRxVisual('ready', 'CLICK!', 'Tap or click right now!');
+          }, delay);
+        } else if (rxState === 'waiting') {
+          clearTimeout(rxTimer);
+          rxState = 'early';
+          setRxVisual('early', 'Too soon! Practice waiting.', 'Click anywhere to try again.');
+        } else if (rxState === 'ready') {
+          const reaction = Math.round(performance.now() - rxStartTime);
+          rxState = 'result';
+          rxHistory.push(reaction);
+          if (rxHistory.length > 5) rxHistory = rxHistory.slice(-5);
+          if (rxBestVal === null || reaction < rxBestVal) rxBestVal = reaction;
+          try {
+            localStorage.setItem('stillness_rx_history', JSON.stringify(rxHistory));
+            localStorage.setItem('stillness_rx_best', String(rxBestVal));
+          } catch (e) {}
+          renderRxStats(reaction);
+          setRxVisual('idle', `${reaction} ms`, 'Nice! Click to go again.');
+        }
+      }
+
+      rxBox.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleRxInteract();
+      });
+
+      rxClearStats.addEventListener('click', () => {
+        rxHistory = [];
+        rxBestVal = null;
+        try {
+          localStorage.removeItem('stillness_rx_history');
+          localStorage.removeItem('stillness_rx_best');
+        } catch (e) {}
+        renderRxStats();
+      });
+
+      // ---------- 5. SUB-MODE 1C: PATIENCE EXERCISES ----------
+      // 5a) Stillness Stare
+      let stareDuration = 30;
+      let stareLeft = 30;
+      let stareRunning = false;
+      let stareInterval = null;
+      let lastMoveReset = 0;
+
+      const stareTimeEl = document.getElementById('stareTime');
+      const stareStatus = document.getElementById('stareStatus');
+      const stareStartBtn = document.getElementById('stareStartBtn');
+      const stareResetBtn = document.getElementById('stareResetBtn');
+
+      function resetStare(msg) {
+        clearInterval(stareInterval);
+        stareRunning = false;
+        stareLeft = stareDuration;
+        stareTimeEl.textContent = formatMMSS(stareLeft);
+        stareStatus.textContent = msg || 'Press Start, then rest your hands and just watch.';
+        stareStartBtn.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.stare-dur-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stareDuration = Number(btn.getAttribute('data-stare'));
+          document.querySelectorAll('.stare-dur-btn').forEach(b => {
+            b.className = 'stare-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+          });
+          btn.className = 'stare-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-300';
+          resetStare();
+        });
+      });
+
+      stareStartBtn.addEventListener('click', () => {
+        if (stareRunning) return;
+        stareRunning = true;
+        lastMoveReset = Date.now() + 800; // small grace period after clicking Start
+        stareStartBtn.classList.add('hidden');
+        stareStatus.textContent = 'Be completely still. Watch the dot gently pulse.';
+        stareInterval = setInterval(() => {
+          stareLeft -= 1;
+          stareTimeEl.textContent = formatMMSS(stareLeft);
+          if (stareLeft <= 0) {
+            clearInterval(stareInterval);
+            stareRunning = false;
+            stareStatus.textContent = 'Wonderful stillness! You completed the exercise.';
+            stareStartBtn.classList.remove('hidden');
+            stareLeft = stareDuration;
+          }
+        }, 1000);
+      });
+
+      stareResetBtn.addEventListener('click', () => resetStare());
+
+      // Gently remind user if they leave the tab while practicing Stillness Stare
+      document.addEventListener('visibilitychange', () => {
+        if (stareRunning && document.hidden) {
+          resetStare('You left the tab — gently reset and try staying still again.');
+        }
+      });
+
+      // Gently detect excessive mouse movement during Stillness Stare
+      let moveDistance = 0;
+      let lastX = null;
+      let lastY = null;
+      document.addEventListener('mousemove', (e) => {
+        if (!stareRunning || Date.now() < lastMoveReset) return;
+        if (lastX !== null && lastY !== null) {
+          moveDistance += Math.hypot(e.clientX - lastX, e.clientY - lastY);
+          if (moveDistance > 260) {
+            moveDistance = 0;
+            resetStare('Lots of movement noticed — take a breath and try again calmly.');
+          }
+        }
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+
+      // 5b) Slow Hold Challenge
+      const CIRCUMFERENCE = 2 * Math.PI * 52; // ~326.73
+      let holdDuration = 10;
+      let holdStart = 0;
+      let holdRaf = null;
+      let isHolding = false;
+
+      const holdBtn = document.getElementById('holdBtn');
+      const holdBtnText = document.getElementById('holdBtnText');
+      const holdBtnTimer = document.getElementById('holdBtnTimer');
+      const holdStatus = document.getElementById('holdStatus');
+      const holdProgressCircle = document.getElementById('holdProgressCircle');
+
+      function resetHold(msg) {
+        isHolding = false;
+        if (holdRaf) cancelAnimationFrame(holdRaf);
+        holdProgressCircle.style.strokeDashoffset = String(CIRCUMFERENCE);
+        holdBtnText.textContent = 'Hold Me';
+        holdBtnTimer.textContent = `${holdDuration.toFixed(1)}s`;
+        holdStatus.textContent = msg || 'Press and keep holding steadily.';
+      }
+
+      document.querySelectorAll('.hold-dur-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          holdDuration = Number(btn.getAttribute('data-hold'));
+          document.querySelectorAll('.hold-dur-btn').forEach(b => {
+            b.className = 'hold-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+          });
+          btn.className = 'hold-dur-btn px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300';
+          resetHold();
+        });
+      });
+
+      function tickHold() {
+        if (!isHolding) return;
+        const elapsed = (performance.now() - holdStart) / 1000;
+        const progress = Math.min(1, elapsed / holdDuration);
+        const remaining = Math.max(0, holdDuration - elapsed);
+
+        holdProgressCircle.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
+        holdBtnTimer.textContent = `${remaining.toFixed(1)}s`;
+
+        if (progress >= 1) {
+          isHolding = false;
+          holdBtnText.textContent = 'Done!';
+          holdStatus.textContent = `Patience complete! You held steady for ${holdDuration} seconds.`;
+          return;
+        }
+        holdRaf = requestAnimationFrame(tickHold);
+      }
+
+      function startHold(e) {
+        e.preventDefault();
+        if (isHolding) return;
+        isHolding = true;
+        holdStart = performance.now();
+        holdBtnText.textContent = 'Holding...';
+        holdStatus.textContent = 'Keep holding... notice the urge to let go, and just wait.';
+        holdRaf = requestAnimationFrame(tickHold);
+      }
+
+      function endHold() {
+        if (!isHolding) return;
+        resetHold('You let go early — totally okay! Try holding again slowly.');
+      }
+
+      holdBtn.addEventListener('pointerdown', startHold);
+      window.addEventListener('pointerup', endHold);
+      holdBtn.addEventListener('pointercancel', endHold);
+
+      // ---------- 6. SECTION 2: PAUSE & START (TASK BREAKDOWN) ----------
+      const taskInput = document.getElementById('taskInput');
+      const taskError = document.getElementById('taskError');
+      const taskBeginBtn = document.getElementById('taskBeginBtn');
+      const taskViewInput = document.getElementById('taskViewInput');
+      const taskViewWait = document.getElementById('taskViewWait');
+      const taskViewSteps = document.getElementById('taskViewSteps');
+      const taskWaitRing = document.getElementById('taskWaitRing');
+      const taskWaitCount = document.getElementById('taskWaitCount');
+      const taskSkipWaitBtn = document.getElementById('taskSkipWaitBtn');
+
+      const activeTaskTitle = document.getElementById('activeTaskTitle');
+      const stepProgressBar = document.getElementById('stepProgressBar');
+      const singleStepCard = document.getElementById('singleStepCard');
+      const stepCounter = document.getElementById('stepCounter');
+      const currentStepText = document.getElementById('currentStepText');
+      const doneStepBtn = document.getElementById('doneStepBtn');
+      const toggleChecklistBtn = document.getElementById('toggleChecklistBtn');
+      const fullChecklistBox = document.getElementById('fullChecklistBox');
+      const fullChecklist = document.getElementById('fullChecklist');
+      const taskCompleteCard = document.getElementById('taskCompleteCard');
+      const newTaskBtn = document.getElementById('newTaskBtn');
+      const celebrateNewTaskBtn = document.getElementById('celebrateNewTaskBtn');
+
+      let waitSeconds = 30;
+      let waitInterval = null;
+      let generatedSteps = [];
+      let currentStepIndex = 0;
+
+      // Smart client-side micro-step generator (no API keys required)
+      function breakDownTask(rawText) {
+        const text = rawText.trim().toLowerCase();
+
+        if (text.includes('dish') || text.includes('sink') || text.includes('plate')) {
+          return [
+            'Walk over to the sink and clear the counter right next to it.',
+            'Scrape leftover food off just the first 3 dishes.',
+            'Run warm water and add a squirt of soap to the sponge.',
+            'Wash all the cups and glasses first (they are the easiest).',
+            'Wash the plates and bowls one by one.',
+            'Wash the utensils and rinse out the sink.',
+            'Wipe your hands dry—you finished!'
+          ];
+        }
+        if (text.includes('room') || text.includes('bed') || text.includes('clean') || text.includes('desk')) {
+          return [
+            'Grab a small bag or bin and toss out any obvious trash.',
+            'Pick up dirty clothes and put them in one pile or hamper.',
+            'Put away just 5 items that are sitting out of place.',
+            'Clear off one flat surface (your desk or bed corner).',
+            'Quickly straighten your bed blanket or pillows.',
+            'Take one step back and enjoy the clearer space.'
+          ];
+        }
+        if (text.includes('laundry') || text.includes('fold') || text.includes('clothes')) {
+          return [
+            'Bring the laundry basket to one clear spot.',
+            'Pull out only the socks and match a few pairs.',
+            'Separate shirts into one neat pile.',
+            'Fold just 5 items—you can stop after that if needed.',
+            'Fold the rest at an easy pace.',
+            'Put the folded piles away.'
+          ];
+        }
+        if (text.includes('homework') || text.includes('study') || text.includes('project') || text.includes('read') || text.includes('exam') || text.includes('write')) {
+          return [
+            'Put your phone face-down or out of reach.',
+            'Open your notebook, textbook, or laptop to the exact page.',
+            'Read only the first instruction or paragraph carefully.',
+            'Write down just one rough sentence or solve the very first problem.',
+            'Set a gentle pace and finish the next small piece.',
+            'Review what you finished and save your work.'
+          ];
+        }
+
+        // Universal fallback tailored to the user's task text
+        return [
+          `Stand up or move to the spot where "${rawText.trim()}" happens.`,
+          'Gather just the first tool or item you need.',
+          'Spend 2 easy minutes doing only the very first part.',
+          'Finish one more small chunk—keep it light.',
+          'Do the final wrap-up step.',
+          'Put away any tools and take a deep breath.'
+        ];
+      }
+
+      document.querySelectorAll('.task-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          taskInput.value = chip.textContent.trim();
+          taskError.classList.add('hidden');
+        });
+      });
+
+      document.querySelectorAll('.task-wait-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          waitSeconds = Number(btn.getAttribute('data-wait'));
+          document.querySelectorAll('.task-wait-btn').forEach(b => {
+            b.className = 'task-wait-btn px-4 py-2 rounded-xl text-sm font-medium border cursor-pointer border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+          });
+          btn.className = 'task-wait-btn px-4 py-2 rounded-xl text-sm font-medium border cursor-pointer border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-300';
+        });
+      });
+
+      function showStepsView() {
+        clearInterval(waitInterval);
+        taskViewWait.classList.add('hidden');
+        taskViewSteps.classList.remove('hidden');
+        singleStepCard.classList.remove('hidden');
+        taskCompleteCard.classList.add('hidden');
+        fullChecklistBox.classList.add('hidden');
+        toggleChecklistBtn.textContent = 'View full list';
+
+        generatedSteps = breakDownTask(taskInput.value);
+        currentStepIndex = 0;
+        activeTaskTitle.textContent = taskInput.value.trim();
+        renderCurrentStep();
+      }
+
+      function renderCurrentStep() {
+        const total = generatedSteps.length;
+        const pct = Math.round((currentStepIndex / total) * 100);
+        stepProgressBar.style.width = `${pct}%`;
+
+        // Update checklist items
+        fullChecklist.innerHTML = '';
+        generatedSteps.forEach((step, idx) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5';
+          const done = idx < currentStepIndex;
+          const active = idx === currentStepIndex;
+          li.innerHTML = `
+            <span class="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 ${
+              done ? 'bg-teal-500 text-white' : active ? 'bg-indigo-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'
+            }">${done ? '✓' : idx + 1}</span>
+            <span class="${done ? 'line-through text-slate-400 dark:text-slate-500' : active ? 'font-medium text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-400'}">${step}</span>
+          `;
+          fullChecklist.appendChild(li);
+        });
+
+        if (currentStepIndex >= total) {
+          stepProgressBar.style.width = '100%';
+          singleStepCard.classList.add('hidden');
+          taskCompleteCard.classList.remove('hidden');
+          return;
+        }
+
+        stepCounter.textContent = `Step ${currentStepIndex + 1} of ${total}`;
+        currentStepText.textContent = generatedSteps[currentStepIndex];
+        doneStepBtn.textContent = currentStepIndex === total - 1 ? 'Finish Task' : 'Done — Next Step';
+      }
+
+      taskBeginBtn.addEventListener('click', () => {
+        const value = taskInput.value.trim();
+        if (!value) {
+          taskError.textContent = 'Type a short task or pick one of the examples above first.';
+          taskError.classList.remove('hidden');
+          taskInput.focus();
+          return;
+        }
+        taskError.classList.add('hidden');
+        taskViewInput.classList.add('hidden');
+        taskViewWait.classList.remove('hidden');
+
+        let left = waitSeconds;
+        taskWaitCount.textContent = left;
+        taskWaitRing.style.strokeDashoffset = '0';
+
+        waitInterval = setInterval(() => {
+          left -= 1;
+          taskWaitCount.textContent = Math.max(0, left);
+          const progress = 1 - left / waitSeconds;
+          taskWaitRing.style.strokeDashoffset = String(CIRCUMFERENCE * progress);
+
+          if (left <= 0) {
+            showStepsView();
+          }
+        }, 1000);
+      });
+
+      taskSkipWaitBtn.addEventListener('click', showStepsView);
+
+      doneStepBtn.addEventListener('click', () => {
+        currentStepIndex += 1;
+        renderCurrentStep();
+      });
+
+      toggleChecklistBtn.addEventListener('click', () => {
+        const isHidden = fullChecklistBox.classList.contains('hidden');
+        fullChecklistBox.classList.toggle('hidden');
+        toggleChecklistBtn.textContent = isHidden ? 'Hide full list' : 'View full list';
+      });
+
+      function resetToTaskInput() {
+        clearInterval(waitInterval);
+        taskViewWait.classList.add('hidden');
+        taskViewSteps.classList.add('hidden');
+        taskViewInput.classList.remove('hidden');
+        taskInput.value = '';
+      }
+
+      newTaskBtn.addEventListener('click', resetToTaskInput);
+      celebrateNewTaskBtn.addEventListener('click', resetToTaskInput);
+
+    })();
+  </script>
+</body>
+</html>
