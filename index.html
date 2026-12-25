@@ -3,141 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stillness — Calm & Focus</title>
+  <title>Stillness — Patience & Task Initiation App</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-2: #1f2630;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --accent-soft: rgba(88, 166, 255, 0.14);
-      --ok: #3fb950;
-      --ok-soft: rgba(63, 185, 80, 0.14);
-      --warn: #d29922;
-      --danger: #f85149;
-      --radius: 14px;
+      --bg: #090d16;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.08) 38%, transparent 70%);
+      --surface: #111827;
+      --surface-2: #1a2335;
+      --surface-3: #222f46;
+      --border: #28354b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
     }
 
     [data-theme="light"] {
-      --bg: #f6f8fa;
+      --bg: #f1f5f9;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.10), rgba(16, 185, 129, 0.06) 38%, transparent 70%);
       --surface: #ffffff;
-      --surface-2: #f0f3f6;
-      --border: #d0d7de;
-      --text: #1f2328;
-      --muted: #59636e;
-      --accent: #0969da;
-      --accent-soft: rgba(9, 105, 218, 0.1);
-      --ok: #1a7f37;
-      --ok-soft: rgba(26, 127, 55, 0.1);
-      --warn: #9a6700;
-      --danger: #cf222e;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-repeat: no-repeat;
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
-      padding: 20px 16px 48px;
-      transition: background 0.25s ease, color 0.25s ease;
+      line-height: 1.55;
+      padding: 20px 16px 64px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .container { max-width: 780px; margin: 0 auto; }
+    .container { max-width: 840px; margin: 0 auto; }
 
     /* Header */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
-    .brand h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.82rem; color: var(--muted); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #67e8f9, #6366f1 65%, #1e293b);
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
 
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
     .points-pill {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
+    .points-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.18); }
+    .points-pill.pop { animation: pillPop 0.35s ease; }
+    @keyframes pillPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .pts-num { color: var(--amber); font-weight: 800; }
+    .pts-rank { color: var(--emerald); font-weight: 700; font-size: 0.78rem; }
     .points-bar-wrap {
-      width: 64px;
-      height: 6px;
-      background: var(--surface-2);
+      width: 58px;
+      height: 5px;
+      background: rgba(245, 158, 11, 0.2);
       border-radius: 999px;
       overflow: hidden;
     }
     .points-bar-fill {
       height: 100%;
       width: 0%;
-      background: var(--ok);
+      background: linear-gradient(90deg, var(--amber), var(--emerald));
       transition: width 0.35s ease;
     }
-    .level-badge { font-weight: 600; color: var(--accent); }
 
+    /* Buttons */
     button {
       font: inherit;
       color: var(--text);
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 14px;
       cursor: pointer;
       transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    button:hover { background: var(--surface-2); }
+    button:hover { background: var(--surface-3); }
     button:active { transform: scale(0.98); }
     button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--indigo), #4f46e5);
+      border-color: var(--indigo);
+      color: #fff;
       font-weight: 600;
     }
     button.primary:hover { filter: brightness(1.08); }
     button.success {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      border-color: var(--emerald);
+      color: #fff;
       font-weight: 600;
     }
+    button.success:hover { filter: brightness(1.08); }
     button.ghost { background: transparent; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Nav Tabs */
+    /* Daily Check-in Banner */
+    .checkin-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--indigo-soft), var(--emerald-soft));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .checkin-banner strong { font-size: 0.9rem; }
+    .checkin-banner p { font-size: 0.8rem; color: var(--muted); }
+
+    /* Main Nav Tabs */
     .main-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
       margin-bottom: 18px;
+      box-shadow: var(--shadow);
     }
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .main-tabs { grid-template-columns: repeat(2, 1fr); }
     }
     .main-tab {
-      padding: 10px 8px;
-      font-size: 0.88rem;
+      padding: 9px 6px;
+      font-size: 0.82rem;
       font-weight: 600;
       text-align: center;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
     }
+    .main-tab:hover { color: var(--text); background: var(--surface-2); }
     .main-tab.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--surface-3);
+      border-color: var(--border);
+      color: var(--text);
     }
 
     /* Cards */
@@ -145,50 +200,103 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
-    .card h2 { font-size: 1.1rem; margin-bottom: 4px; }
-    .card .sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 3px; }
+    .card .sub { font-size: 0.85rem; color: var(--muted); }
+    .time-badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .time-badge strong { color: var(--text); font-size: 0.95rem; margin-left: 6px; }
 
     .section-panel { display: none; }
-    .section-panel.active { display: block; }
+    .section-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Sub-tabs inside Calm section */
+    /* Sub-tabs */
     .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sub-tab { font-size: 0.85rem; font-weight: 600; padding: 8px 14px; border-radius: 10px; }
     .sub-tab.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 600;
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
     }
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
 
-    /* Breathing */
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    .chip { font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; }
-    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    /* Selectors */
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
 
+    .selector-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .opt-card {
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .opt-card .opt-title { font-size: 0.9rem; font-weight: 700; }
+    .opt-card .opt-sub { font-size: 0.72rem; color: var(--muted); }
+    .opt-card.active-emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .opt-card.active-indigo {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      color: #a5b4fc;
+    }
+    [data-theme="light"] .opt-card.active-indigo { color: var(--indigo); }
+
+    /* Breathing Stage */
     .breath-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 0;
+      padding: 20px 0 8px;
     }
     .breath-circle {
-      width: 150px;
-      height: 150px;
+      width: 156px;
+      height: 156px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 72%);
-      border: 2px solid var(--accent);
+      background: radial-gradient(circle, var(--emerald-soft) 0%, transparent 72%);
+      border: 2px solid var(--emerald);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       transition: transform 1s ease-in-out;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.16);
     }
     .breath-phase { font-size: 1.05rem; font-weight: 700; }
     .breath-time { font-size: 0.9rem; color: var(--muted); }
@@ -199,51 +307,18 @@
       border-radius: var(--radius);
       border: 2px dashed var(--border);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 1.1rem;
-      font-weight: 600;
+      font-size: 1.12rem;
+      font-weight: 700;
       cursor: pointer;
       user-select: none;
       background: var(--surface-2);
       transition: background 0.15s ease;
     }
-    .reaction-box.waiting { background: #5a2222; border-color: var(--danger); color: #fff; }
-    .reaction-box.go { background: var(--ok); border-color: var(--ok); color: #fff; }
-
-    /* Inputs */
-    input[type="text"], input[type="number"], textarea {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font: inherit;
-    }
-    textarea { min-height: 76px; resize: vertical; }
-
-    /* Progress & Shrinking Visual Bar */
-    .visual-timer-track {
-      width: 100%;
-      height: 18px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 14px 0 8px;
-    }
-    .visual-timer-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--ok), var(--accent));
-      transition: width 0.5s linear, background 0.5s ease;
-    }
-    .visual-timer-fill.low {
-      background: linear-gradient(90deg, var(--warn), var(--danger));
-    }
+    .reaction-box.waiting { background: #5a1d22; border-color: var(--danger); color: #fff; }
+    .reaction-box.go { background: var(--emerald); border-color: var(--emerald); color: #fff; }
 
     .stat-grid {
       display: grid;
@@ -254,14 +329,61 @@
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 12px;
       text-align: center;
     }
-    .stat-box .num { font-size: 1.2rem; font-weight: 700; }
-    .stat-box .lbl { font-size: 0.76rem; color: var(--muted); }
+    .stat-box .num { font-size: 1.2rem; font-weight: 800; }
+    .stat-box .lbl { font-size: 0.74rem; color: var(--muted); }
 
-    /* Daily 3 Goals */
+    /* Inputs */
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    input:focus { outline: none; border-color: var(--indigo); }
+
+    .chip { font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; }
+    .chip.active { background: var(--indigo-soft); border-color: var(--indigo); color: #a5b4fc; font-weight: 600; }
+    [data-theme="light"] .chip.active { color: var(--indigo); }
+
+    /* Visual Bar */
+    .visual-timer-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+    .visual-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--indigo));
+      transition: width 0.5s linear, background 0.4s ease;
+    }
+    .visual-timer-fill.low {
+      background: linear-gradient(90deg, var(--amber), var(--danger));
+    }
+
+    /* Step Card */
+    .step-card {
+      background: var(--surface-2);
+      border: 1px solid var(--indigo);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 12px 0;
+    }
+    .step-count { font-size: 0.76rem; color: var(--emerald); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .step-main { font-size: 1.08rem; font-weight: 600; margin: 6px 0 14px; }
+
+    /* Daily 3 */
     .goal-item {
       display: flex;
       align-items: center;
@@ -273,35 +395,19 @@
       padding: 12px 14px;
       margin-bottom: 8px;
     }
-    .goal-item.done {
-      background: var(--ok-soft);
-      border-color: var(--ok);
-    }
-    .goal-item.done .goal-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
+    .goal-item.done { background: var(--emerald-soft); border-color: var(--emerald); }
+    .goal-item.done .goal-text { text-decoration: line-through; color: var(--muted); }
+
     .gentle-note {
-      background: var(--accent-soft);
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 8px;
+      background: var(--indigo-soft);
+      border-left: 3px solid var(--indigo);
+      padding: 12px 14px;
+      border-radius: 10px;
       font-size: 0.85rem;
       margin-top: 12px;
     }
 
-    /* Step list */
-    .step-card {
-      background: var(--surface-2);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 16px;
-      margin: 12px 0;
-    }
-    .step-count { font-size: 0.8rem; color: var(--accent); font-weight: 700; text-transform: uppercase; }
-    .step-main { font-size: 1.1rem; font-weight: 600; margin: 6px 0 12px; }
-
-    /* History log */
+    /* Log */
     .log-item {
       display: flex;
       justify-content: space-between;
@@ -312,23 +418,122 @@
     }
     .log-item:last-child { border-bottom: none; }
 
+    /* ADHD Accordion */
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .acc-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .acc-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .acc-badge.read { background: var(--emerald-soft); color: var(--emerald); }
+    .acc-body {
+      display: none;
+      padding: 0 16px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .acc-item.open .acc-body { display: block; }
+    .acc-body ul { padding-left: 18px; margin-top: 6px; }
+    .acc-body li { margin-bottom: 4px; }
+
+    /* Rewards Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 480px) { .badges-grid { grid-template-columns: 1fr; } }
+    .badge-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      opacity: 0.55;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .badge-card .b-title { font-weight: 700; font-size: 0.88rem; }
+    .badge-card .b-desc { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
     /* Toast */
     #toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--ok);
+      bottom: 22px;
+      right: 22px;
+      background: var(--emerald);
       color: #fff;
-      font-weight: 600;
-      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
       border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.3);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
       pointer-events: none;
       transition: all 0.25s ease;
-      z-index: 100;
+      z-index: 300;
     }
     #toast.show { opacity: 1; transform: translateY(0); }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 400;
+      animation: fall 1.2s ease-out forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(220px) rotate(520deg); opacity: 0; }
+    }
     .muted { color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
@@ -336,66 +541,104 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>Stillness</h1>
-        <p>Pause first. One tiny step at a time.</p>
+        <div class="brand-icon"></div>
+        <div>
+          <h1>Stillness</h1>
+          <p>Made for ADHD minds — pause first, regulate, then take one tiny step.</p>
+        </div>
       </div>
       <div class="header-actions">
-        <div class="points-pill" title="Positive points — never lost for missing a day">
-          <span class="level-badge" id="levelLabel">Lvl 1</span>
-          <strong id="pointsLabel">0 pts</strong>
+        <div class="points-pill" id="openRewardsBtn" title="Click to view badges and points log">
+          <span>✨ <span class="pts-num" id="pointsLabel">0 PTS</span></span>
+          <span class="pts-rank" id="levelLabel">Lvl 1 Calm Beginner</span>
           <div class="points-bar-wrap"><div class="points-bar-fill" id="pointsBar"></div></div>
         </div>
-        <button id="themeToggle" aria-label="Toggle dark or light mode">Light</button>
+        <button id="themeToggle">☀️ Light Mode</button>
       </div>
     </header>
 
+    <div class="checkin-banner" id="checkinBanner">
+      <div>
+        <strong>Daily Gentle Check-In</strong>
+        <p>Claim your welcome bonus just for showing up today — no streak penalties.</p>
+      </div>
+      <button class="success" id="claimCheckinBtn">Claim +25 pts</button>
+    </div>
+
     <nav class="main-tabs">
-      <button class="main-tab active" data-tab="calm">Calm & Patience</button>
-      <button class="main-tab" data-tab="start">Pause & Start</button>
-      <button class="main-tab" data-tab="time">Time Blindness</button>
-      <button class="main-tab" data-tab="daily">Daily 3 (Burnout)</button>
+      <button class="main-tab active" data-tab="calm">1. Calm & Patience</button>
+      <button class="main-tab" data-tab="start">2. Pause & Start</button>
+      <button class="main-tab" data-tab="time">3. Time Blindness</button>
+      <button class="main-tab" data-tab="daily">4. Daily 3 (Burnout)</button>
+      <button class="main-tab" data-tab="adhd">5. About ADHD</button>
     </nav>
 
-    <!-- SECTION 1: CALM & PATIENCE -->
+    <!-- 1. CALM & PATIENCE -->
     <section id="tab-calm" class="section-panel active">
-      <div class="card">
-        <div class="sub-tabs">
-          <button class="sub-tab active" data-sub="breath">Breathing</button>
-          <button class="sub-tab" data-sub="reaction">Reaction Time</button>
-          <button class="sub-tab" data-sub="patience">Patience Hold</button>
-        </div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="breath">Breathing</button>
+        <button class="sub-tab" data-sub="reaction">Reaction Time</button>
+        <button class="sub-tab" data-sub="patience">Patience Exercises</button>
+      </div>
 
-        <!-- Breathing -->
-        <div id="sub-breath" class="sub-panel active">
-          <h2>Guided Breathing</h2>
-          <p class="sub">Pick a level and duration to calm frustration or overwhelm before acting.</p>
-          <div class="row">
-            <button class="chip breath-level active" data-level="easy">Easy (4-4)</button>
-            <button class="chip breath-level" data-level="mod">Moderate (4-4-4)</button>
-            <button class="chip breath-level" data-level="hard">Hard (4-7-8)</button>
+      <!-- Breathing -->
+      <div id="sub-breath" class="sub-panel active">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Guided Breathing</h2>
+              <p class="sub">Select your saved difficulty level and session length. Earn +5 pts every 30s plus a completion bonus.</p>
+            </div>
+            <div class="time-badge">TIME LEFT <strong id="breathTimeTop">01:00</strong></div>
           </div>
-          <div class="row">
-            <button class="chip breath-dur active" data-min="1">1 min</button>
-            <button class="chip breath-dur" data-min="2">2 min</button>
-            <button class="chip breath-dur" data-min="3">3 min</button>
-            <button class="chip breath-dur" data-min="5">5 min</button>
+
+          <div class="grid-2">
+            <div>
+              <div class="selector-label">Level (Auto-saved)</div>
+              <div class="opt-grid-3">
+                <button class="opt-card breath-level active-emerald" data-level="easy">
+                  <div class="opt-title">Easy</div>
+                  <div class="opt-sub">4s / 4s</div>
+                </button>
+                <button class="opt-card breath-level" data-level="mod">
+                  <div class="opt-title">Moderate</div>
+                  <div class="opt-sub">4 / 4 / 4</div>
+                </button>
+                <button class="opt-card breath-level" data-level="hard">
+                  <div class="opt-title">Hard</div>
+                  <div class="opt-sub">4 / 7 / 8</div>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="selector-label">Duration (Minutes)</div>
+              <div class="opt-grid-4">
+                <button class="opt-card breath-dur active-indigo" data-min="1"><div class="opt-title">1m</div></button>
+                <button class="opt-card breath-dur" data-min="2"><div class="opt-title">2m</div></button>
+                <button class="opt-card breath-dur" data-min="3"><div class="opt-title">3m</div></button>
+                <button class="opt-card breath-dur" data-min="5"><div class="opt-title">5m</div></button>
+              </div>
+            </div>
           </div>
+
           <div class="breath-stage">
             <div class="breath-circle" id="breathCircle">
               <div class="breath-phase" id="breathPhase">Ready</div>
               <div class="breath-time" id="breathTime">01:00</div>
             </div>
             <div class="row">
-              <button class="primary" id="breathStart">Start</button>
+              <button class="success" id="breathStart">Start Session</button>
               <button id="breathReset">Reset</button>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Reaction -->
-        <div id="sub-reaction" class="sub-panel">
-          <h2>Reaction Time</h2>
-          <p class="sub">Wait for the box to turn green, then click as fast as you can.</p>
+      <!-- Reaction Time -->
+      <div id="sub-reaction" class="sub-panel">
+        <div class="card">
+          <h2>Reaction Time Training</h2>
+          <p class="sub">Wait calmly for green, then click. +5 pts per round, +15 pts for a personal best, +10 pts every 5 rounds.</p>
           <div class="reaction-box" id="reactionBox">Click to start</div>
           <div class="stat-grid">
             <div class="stat-box"><div class="num" id="rxLast">—</div><div class="lbl">Last (ms)</div></div>
@@ -403,32 +646,32 @@
             <div class="stat-box"><div class="num" id="rxAvg">—</div><div class="lbl">Last 5 avg</div></div>
           </div>
         </div>
+      </div>
 
-        <!-- Patience Hold -->
-        <div id="sub-patience" class="sub-panel">
+      <!-- Patience Hold -->
+      <div id="sub-patience" class="sub-panel">
+        <div class="card">
           <h2>Slow Hold Challenge</h2>
-          <p class="sub">Press and hold the button calmly until the timer finishes.</p>
-          <div class="row">
-            <button class="chip hold-dur active" data-sec="10">10s</button>
-            <button class="chip hold-dur" data-sec="20">20s</button>
-            <button class="chip hold-dur" data-sec="30">30s</button>
+          <p class="sub">Press and hold calmly until the bar fills. Rewards scale with duration (+15 / +25 / +35 pts).</p>
+          <div class="row" style="margin-bottom: 10px;">
+            <button class="chip hold-dur active" data-sec="10">10s (+15 pts)</button>
+            <button class="chip hold-dur" data-sec="20">20s (+25 pts)</button>
+            <button class="chip hold-dur" data-sec="30">30s (+35 pts)</button>
           </div>
           <div class="visual-timer-track">
             <div class="visual-timer-fill" id="holdBar" style="width: 0%;"></div>
           </div>
           <p class="muted" id="holdStatus">Hold the button below to begin.</p>
-          <div style="margin-top: 12px;">
-            <button class="primary" id="holdBtn" style="width: 100%; padding: 14px;">Press & Hold Calmly</button>
-          </div>
+          <button class="primary" id="holdBtn" style="width: 100%; padding: 14px; margin-top: 12px;">Press & Hold Calmly</button>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: PAUSE & START -->
+    <!-- 2. PAUSE & START -->
     <section id="tab-start" class="section-panel">
       <div class="card">
         <h2>Pause & Start (Task Paralysis)</h2>
-        <p class="sub">Type what you are stuck on. You must complete a brief calm pause before steps unlock (no skipping).</p>
+        <p class="sub">Complete a mandatory calm pause (no skipping) before your task breaks into tiny micro-steps.</p>
 
         <div id="ps-input-view">
           <input type="text" id="taskInput" placeholder="e.g., Wash the dishes, start homework, clean desk..." />
@@ -437,21 +680,21 @@
             <button class="chip task-example">Clean my desk</button>
             <button class="chip task-example">Start homework</button>
           </div>
-          <div class="row" style="margin-top: 10px;">
+          <div class="row" style="margin-top: 12px;">
             <span class="muted">Mandatory pause:</span>
             <button class="chip pause-dur active" data-sec="30">30s</button>
             <button class="chip pause-dur" data-sec="60">60s</button>
           </div>
-          <button class="primary" id="startPauseBtn" style="margin-top: 6px;">Begin Calm Pause</button>
+          <button class="primary" id="startPauseBtn" style="margin-top: 12px;">Begin Mandatory Pause</button>
         </div>
 
         <div id="ps-pause-view" style="display: none; text-align: center; padding: 20px 0;">
-          <p class="muted">Breathe slowly. Let the urge to rush pass.</p>
-          <div style="font-size: 3rem; font-weight: 700; margin: 10px 0;" id="pauseCountdown">30</div>
+          <p class="muted">Breathe slowly. Let the urge to rush or quit pass.</p>
+          <div style="font-size: 3rem; font-weight: 800; margin: 8px 0;" id="pauseCountdown">30</div>
           <div class="visual-timer-track">
             <div class="visual-timer-fill" id="pauseBar"></div>
           </div>
-          <p class="muted" style="margin-top: 8px;">Your tiny steps unlock when the timer reaches 0.</p>
+          <p class="muted" style="margin-top: 8px;">Micro-steps unlock at 0 (+15 pts for completing the pause).</p>
         </div>
 
         <div id="ps-steps-view" style="display: none;">
@@ -467,39 +710,37 @@
       </div>
     </section>
 
-    <!-- SECTION 3: TIME BLINDNESS -->
+    <!-- 3. TIME BLINDNESS -->
     <section id="tab-time" class="section-panel">
       <div class="card">
         <h2>Guess vs. Reality Timer</h2>
-        <p class="sub">Train your brain to feel time passing with a shrinking visual bar and gentle halfway chimes.</p>
+        <p class="sub">Make time visible with a shrinking bar and gentle chimes. Earn +25 pts plus +20 pts if your guess is within 20%.</p>
 
         <div id="tb-setup">
           <div style="margin-bottom: 10px;">
-            <label class="muted">Task name</label>
+            <div class="selector-label">Task Name</div>
             <input type="text" id="tbTaskName" placeholder="e.g., Fold laundry, reply to emails..." />
           </div>
-          <div class="row">
+          <div class="row" style="margin-bottom: 12px;">
             <div style="flex: 1; min-width: 140px;">
-              <label class="muted">Your guess (minutes)</label>
+              <div class="selector-label">Your Guess (Minutes)</div>
               <input type="number" id="tbGuessMin" min="1" max="120" value="10" />
             </div>
-            <div style="display: flex; align-items: flex-end; gap: 8px;">
-              <label class="muted" style="display: flex; align-items: center; gap: 6px; padding-bottom: 10px; cursor: pointer;">
-                <input type="checkbox" id="tbChimeToggle" checked />
-                Gentle halfway & 2-min chimes
-              </label>
-            </div>
+            <label class="muted" style="display: flex; align-items: center; gap: 6px; padding-top: 18px; cursor: pointer;">
+              <input type="checkbox" id="tbChimeToggle" checked />
+              Gentle halfway & 2-min chimes
+            </label>
           </div>
-          <button class="primary" id="tbStartBtn" style="margin-top: 6px;">Start Visual Timer</button>
+          <button class="primary" id="tbStartBtn">Start Visual Timer</button>
         </div>
 
         <div id="tb-running" style="display: none; text-align: center; padding: 12px 0;">
           <div class="muted" id="tbActiveTaskLabel"></div>
-          <div style="font-size: 2.6rem; font-weight: 700; margin: 4px 0;" id="tbClock">10:00</div>
+          <div style="font-size: 2.6rem; font-weight: 800; margin: 4px 0;" id="tbClock">10:00</div>
           <div class="visual-timer-track">
             <div class="visual-timer-fill" id="tbBar"></div>
           </div>
-          <p class="muted" id="tbHint">Time remaining based on your guess.</p>
+          <p class="muted" id="tbHint">Shrinking bar shows time remaining from your guess.</p>
           <div class="row" style="justify-content: center; margin-top: 14px;">
             <button class="success" id="tbFinishBtn">I Finished! (+25 pts)</button>
             <button class="ghost" id="tbCancelBtn">Cancel</button>
@@ -511,93 +752,195 @@
 
       <div class="card">
         <h2>Recent Time Checks</h2>
-        <p class="sub">Seeing your guess next to actual time builds intuition without judgment.</p>
         <div id="tbHistory"><p class="muted">No completed sessions yet.</p></div>
       </div>
     </section>
 
-    <!-- SECTION 4: GUILT & BURNOUT (DAILY 3) -->
+    <!-- 4. DAILY 3 (BURNOUT) -->
     <section id="tab-daily" class="section-panel">
       <div class="card">
         <h2>Daily 3 Tiny Goals</h2>
-        <p class="sub">Cap your day at 3 small wins to prevent burnout. Missing a day never resets your points or breaks a streak.</p>
-
-        <div class="row" style="margin-bottom: 12px;">
-          <input type="text" id="goalInput" placeholder="Add 1 tiny goal for today (e.g., drink water, 1 page)..." style="flex: 1;" />
-          <button class="primary" id="addGoalBtn">Add</button>
+        <p class="sub">Cap your day at 3 tiny goals to prevent burnout. +5 pts to set, +20 pts each, and +25 pts for completing all 3.</p>
+        <div class="row" style="margin-bottom: 10px;">
+          <input type="text" id="goalInput" placeholder="Add 1 tiny goal for today..." style="flex: 1;" />
+          <button class="primary" id="addGoalBtn">Add (+5)</button>
         </div>
         <p class="muted" id="goalCapMsg" style="margin-bottom: 12px;"></p>
-
         <div id="goalList"></div>
-
         <div class="gentle-note">
-          <strong>Burnout protection:</strong> You keep <strong>every point</strong> you earn forever. No red "missed day" warnings, no lost streaks. Rest counts as part of the process.
+          <strong>Zero-penalty design:</strong> You keep every point you earn forever. No broken streaks, no red "missed day" warnings.
         </div>
       </div>
-
       <div class="card">
         <h2>Rest & Reset</h2>
-        <p class="sub">Finished all you can handle today? Give yourself permission to stop.</p>
+        <p class="sub">Stopping before burnout is a win. Claim credit for calling it a day.</p>
         <button class="success" id="doneForTodayBtn">I'm done for today (+15 pts for resting)</button>
-        <div id="restStatus" class="muted" style="margin-top: 10px;"></div>
+        <p class="muted" id="restStatus" style="margin-top: 10px;"></p>
       </div>
     </section>
+
+    <!-- 5. ABOUT ADHD -->
+    <section id="tab-adhd" class="section-panel">
+      <div class="card">
+        <h2>Understanding ADHD</h2>
+        <p class="sub">Expand each card below to learn more and earn <strong>+10 pts</strong> per topic read.</p>
+
+        <div id="adhdAccordion"></div>
+
+        <div class="gentle-note" style="margin-top: 14px;">
+          <strong>Note:</strong> Stillness is a practical habit-building tool designed to support focus, pacing, and emotional pauses. It is not medical advice, a diagnosis tool, or a substitute for professional care.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- REWARDS & BADGES MODAL -->
+  <div class="modal-backdrop" id="rewardsModal">
+    <div class="modal">
+      <div class="card-head" style="margin-bottom: 8px;">
+        <div>
+          <h2>Rewards, Ranks & Badges</h2>
+          <p class="sub" id="modalRankSub">Lvl 1 Calm Beginner — 0 pts total</p>
+        </div>
+        <button class="ghost" id="closeRewardsBtn">Close</button>
+      </div>
+      <div class="visual-timer-track" style="height: 10px;">
+        <div class="visual-timer-fill" id="modalProgressBar" style="width: 0%;"></div>
+      </div>
+
+      <h3 style="font-size: 0.92rem; margin-top: 16px;">Unlockable Badges</h3>
+      <div class="badges-grid" id="badgesGrid"></div>
+
+      <h3 style="font-size: 0.92rem; margin-top: 14px;">Recent Points Activity</h3>
+      <div id="pointsLogList"><p class="muted">Earn points in any section to see your activity here.</p></div>
+    </div>
   </div>
 
   <div id="toast"></div>
 
   <script>
     // ---------- Persistent State ----------
-    const STORE_KEY = "stillness_app_v2";
+    const STORE_KEY = "stillness_app_v4";
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
-    const state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
+    const defaultState = {
       theme: "dark",
       points: 0,
+      breathLevel: "easy",
+      breathMin: 1,
+      breathCount: 0,
       rxBest: null,
       rxHistory: [],
+      holdCount: 0,
+      pauseCount: 0,
       tbHistory: [],
       dailyDate: todayStr(),
+      checkinDone: false,
       dailyGoals: [],
-      restedToday: false
+      restedToday: false,
+      readTopics: [],
+      badges: [],
+      log: []
     };
 
+    const state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORE_KEY) || "{}"));
     if (state.dailyDate !== todayStr()) {
       state.dailyDate = todayStr();
+      state.checkinDone = false;
       state.dailyGoals = [];
       state.restedToday = false;
     }
 
+    const RANKS = [
+      "Calm Beginner", "Pause Apprentice", "Steady Breather",
+      "Micro-Step Builder", "Time Explorer", "Focus Voyager",
+      "Stillness Keeper", "Grounded Master"
+    ];
+
+    const BADGES = [
+      { id: "first_breath", title: "🌬 First Breath", desc: "Complete 1 breathing session" },
+      { id: "quick_reflex", title: "⚡ Quick Reflex", desc: "Finish 5 reaction time rounds" },
+      { id: "iron_patience", title: "🪨 Iron Patience", desc: "Complete a Slow Hold challenge" },
+      { id: "starter_spark", title: "✨ Starter Spark", desc: "Finish a Pause & Start task" },
+      { id: "time_detective", title: "⏱ Time Detective", desc: "Complete a Time Blindness check" },
+      { id: "daily_champion", title: "🌱 Daily Champion", desc: "Complete all 3 Daily Tiny Goals" },
+      { id: "knowledge_seeker", title: "📘 Knowledge Seeker", desc: "Read all 5 About ADHD cards" },
+      { id: "century_club", title: "🏆 Century Club", desc: "Earn 100+ total points" }
+    ];
+
     function save() {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    function launchConfetti() {
+      const colors = ["#10b981", "#6366f1", "#f59e0b", "#38bdf8", "#f472b6"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.style.left = (20 + Math.random() * 60) + "vw";
+        el.style.top = (15 + Math.random() * 15) + "vh";
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (0.8 + Math.random() * 0.7) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
     }
 
     function toast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function unlockBadge(id) {
+      if (state.badges.includes(id)) return;
+      const b = BADGES.find(x => x.id === id);
+      if (!b) return;
+      state.badges.push(id);
+      save();
+      launchConfetti();
+      toast(`Badge unlocked: ${b.title}`);
     }
 
     function addPoints(n, reason) {
+      const oldLvl = Math.floor(state.points / 100) + 1;
       state.points += n;
+      state.log.unshift({ pts: n, reason, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      if (state.log.length > 10) state.log.pop();
+      const newLvl = Math.floor(state.points / 100) + 1;
+      if (state.points >= 100) unlockBadge("century_club");
       save();
       renderPoints();
-      toast(`+${n} pts — ${reason}`);
+
+      const pill = document.getElementById("openRewardsBtn");
+      pill.classList.remove("pop");
+      void pill.offsetWidth;
+      pill.classList.add("pop");
+
+      if (newLvl > oldLvl) {
+        launchConfetti();
+        toast(`Level Up! Lvl ${newLvl} ${RANKS[Math.min(newLvl - 1, RANKS.length - 1)]}`);
+      } else {
+        toast(`+${n} pts — ${reason}`);
+      }
     }
 
     function renderPoints() {
-      const level = Math.floor(state.points / 100) + 1;
+      const lvl = Math.floor(state.points / 100) + 1;
+      const rank = RANKS[Math.min(lvl - 1, RANKS.length - 1)];
       const pct = state.points % 100;
-      document.getElementById("levelLabel").textContent = `Lvl ${level}`;
-      document.getElementById("pointsLabel").textContent = `${state.points} pts`;
+      document.getElementById("pointsLabel").textContent = `${state.points} PTS`;
+      document.getElementById("levelLabel").textContent = `Lvl ${lvl} ${rank}`;
       document.getElementById("pointsBar").style.width = `${pct}%`;
+      document.getElementById("modalRankSub").textContent = `Lvl ${lvl} ${rank} — ${state.points} pts total (${100 - pct} pts to next level)`;
+      document.getElementById("modalProgressBar").style.width = `${pct}%`;
     }
 
     // ---------- Theme ----------
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("themeToggle").textContent = state.theme === "dark" ? "Light" : "Dark";
+      document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
     }
     document.getElementById("themeToggle").onclick = () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
@@ -606,6 +949,48 @@
     };
     applyTheme();
     renderPoints();
+
+    // ---------- Daily Check-in ----------
+    function renderCheckin() {
+      document.getElementById("checkinBanner").style.display = state.checkinDone ? "none" : "flex";
+    }
+    document.getElementById("claimCheckinBtn").onclick = () => {
+      if (state.checkinDone) return;
+      state.checkinDone = true;
+      addPoints(25, "Daily check-in bonus");
+      renderCheckin();
+    };
+    renderCheckin();
+
+    // ---------- Rewards Modal ----------
+    document.getElementById("openRewardsBtn").onclick = () => {
+      renderModalContent();
+      document.getElementById("rewardsModal").classList.add("open");
+    };
+    document.getElementById("closeRewardsBtn").onclick = () => {
+      document.getElementById("rewardsModal").classList.remove("open");
+    };
+    document.getElementById("rewardsModal").onclick = (e) => {
+      if (e.target.id === "rewardsModal") document.getElementById("rewardsModal").classList.remove("open");
+    };
+
+    function renderModalContent() {
+      document.getElementById("badgesGrid").innerHTML = BADGES.map(b => {
+        const u = state.badges.includes(b.id);
+        return `<div class="badge-card ${u ? "unlocked" : ""}">
+          <div class="b-title">${b.title} ${u ? "✓" : ""}</div>
+          <div class="b-desc">${b.desc}</div>
+        </div>`;
+      }).join("");
+      const logBox = document.getElementById("pointsLogList");
+      if (!state.log.length) {
+        logBox.innerHTML = `<p class="muted">Earn points in any section to see your activity here.</p>`;
+      } else {
+        logBox.innerHTML = state.log.map(item =>
+          `<div class="log-item"><span><strong>+${item.pts} pts</strong> · ${item.reason}</span><span class="muted">${item.time}</span></div>`
+        ).join("");
+      }
+    }
 
     // ---------- Navigation ----------
     document.querySelectorAll(".main-tab").forEach(btn => {
@@ -616,7 +1001,6 @@
         document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
       };
     });
-
     document.querySelectorAll(".sub-tab").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
@@ -627,7 +1011,7 @@
     });
 
     // ---------- Soft Web Audio Chime ----------
-    function playChime(freq = 528, duration = 0.7) {
+    function playChime(freq = 528, duration = 0.65) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -635,7 +1019,7 @@
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, ctx.currentTime);
         gain.gain.setValueAtTime(0.001, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + 0.05);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -644,49 +1028,48 @@
       } catch (e) {}
     }
 
-    // ---------- Section 1A: Breathing ----------
-    const breathPatterns = {
-      easy: { pts: 20, phases: [["Inhale", 4, 1.28], ["Exhale", 4, 0.9]] },
-      mod:  { pts: 30, phases: [["Inhale", 4, 1.28], ["Hold", 4, 1.28], ["Exhale", 4, 0.9]] },
-      hard: { pts: 40, phases: [["Inhale", 4, 1.32], ["Hold", 7, 1.32], ["Exhale", 8, 0.86]] }
-    };
-    let bLevel = "easy", bMin = 1, bTimer = null, bRemaining = 60, bPhaseIdx = 0, bPhaseLeft = 0;
-
     function fmt(sec) {
       const s = Math.max(0, Math.floor(sec));
       return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
+    // ---------- 1A: Breathing ----------
+    const breathPatterns = {
+      easy: { pts: 20, phases: [["Inhale", 4, 1.26], ["Exhale", 4, 0.9]] },
+      mod:  { pts: 30, phases: [["Inhale", 4, 1.26], ["Hold", 4, 1.26], ["Exhale", 4, 0.9]] },
+      hard: { pts: 40, phases: [["Inhale", 4, 1.3], ["Hold", 7, 1.3], ["Exhale", 8, 0.86]] }
+    };
+    let bTimer = null, bRemaining = state.breathMin * 60, bPhaseIdx = 0, bPhaseLeft = 0, bElapsed = 0;
+
+    function syncBreathButtons() {
+      document.querySelectorAll(".breath-level").forEach(b => b.classList.toggle("active-emerald", b.dataset.level === state.breathLevel));
+      document.querySelectorAll(".breath-dur").forEach(b => b.classList.toggle("active-indigo", Number(b.dataset.min) === state.breathMin));
+    }
+    syncBreathButtons();
+
     document.querySelectorAll(".breath-level").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".breath-level").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        bLevel = btn.dataset.level;
-        resetBreath();
-      };
+      btn.onclick = () => { state.breathLevel = btn.dataset.level; save(); syncBreathButtons(); resetBreath(); };
     });
     document.querySelectorAll(".breath-dur").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".breath-dur").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        bMin = Number(btn.dataset.min);
-        resetBreath();
-      };
+      btn.onclick = () => { state.breathMin = Number(btn.dataset.min); save(); syncBreathButtons(); resetBreath(); };
     });
 
     function resetBreath() {
       clearInterval(bTimer); bTimer = null;
-      bRemaining = bMin * 60;
+      bRemaining = state.breathMin * 60;
+      bElapsed = 0;
       document.getElementById("breathPhase").textContent = "Ready";
       document.getElementById("breathTime").textContent = fmt(bRemaining);
+      document.getElementById("breathTimeTop").textContent = fmt(bRemaining);
       document.getElementById("breathCircle").style.transform = "scale(1)";
-      document.getElementById("breathStart").textContent = "Start";
+      document.getElementById("breathStart").textContent = "Start Session";
     }
+    resetBreath();
 
     document.getElementById("breathReset").onclick = resetBreath;
     document.getElementById("breathStart").onclick = () => {
       if (bTimer) { resetBreath(); return; }
-      const pat = breathPatterns[bLevel];
+      const pat = breathPatterns[state.breathLevel];
       bPhaseIdx = 0;
       bPhaseLeft = pat.phases[0][1];
       document.getElementById("breathStart").textContent = "Stop";
@@ -702,12 +1085,20 @@
 
       bTimer = setInterval(() => {
         bRemaining--;
+        bElapsed++;
         bPhaseLeft--;
         document.getElementById("breathTime").textContent = fmt(bRemaining);
+        document.getElementById("breathTimeTop").textContent = fmt(bRemaining);
+
+        if (bElapsed % 30 === 0 && bRemaining > 0) {
+          addPoints(5, "30s breathing milestone");
+        }
         if (bRemaining <= 0) {
           resetBreath();
           playChime(528, 0.9);
-          addPoints(pat.pts, "Breathing complete");
+          state.breathCount++;
+          unlockBadge("first_breath");
+          addPoints(pat.pts, "Breathing session complete");
           return;
         }
         if (bPhaseLeft <= 0) {
@@ -718,7 +1109,7 @@
       }, 1000);
     };
 
-    // ---------- Section 1B: Reaction Time ----------
+    // ---------- 1B: Reaction Time ----------
     const rxBox = document.getElementById("reactionBox");
     let rxState = "idle", rxTimeout = null, rxStart = 0;
 
@@ -726,8 +1117,7 @@
       document.getElementById("rxBest").textContent = state.rxBest ? state.rxBest : "—";
       if (state.rxHistory.length) {
         const last5 = state.rxHistory.slice(-5);
-        const avg = Math.round(last5.reduce((a, b) => a + b, 0) / last5.length);
-        document.getElementById("rxAvg").textContent = avg;
+        document.getElementById("rxAvg").textContent = Math.round(last5.reduce((a, b) => a + b, 0) / last5.length);
       }
     }
     renderRxStats();
@@ -742,7 +1132,7 @@
           rxStart = performance.now();
           rxBox.className = "reaction-box go";
           rxBox.textContent = "CLICK NOW!";
-        }, 1200 + Math.random() * 2500);
+        }, 1200 + Math.random() * 2400);
       } else if (rxState === "waiting") {
         clearTimeout(rxTimeout);
         rxState = "idle";
@@ -754,14 +1144,20 @@
         rxBox.className = "reaction-box";
         rxBox.textContent = `${ms} ms — Click to go again`;
         document.getElementById("rxLast").textContent = ms;
+        const isPB = !state.rxBest || ms < state.rxBest;
         state.rxHistory.push(ms);
-        if (!state.rxBest || ms < state.rxBest) state.rxBest = ms;
+        if (isPB) state.rxBest = ms;
         renderRxStats();
         addPoints(5, "Reaction round");
+        if (isPB && state.rxHistory.length > 1) addPoints(15, "New personal best!");
+        if (state.rxHistory.length % 5 === 0) {
+          addPoints(10, "5-round focus streak!");
+          unlockBadge("quick_reflex");
+        }
       }
     };
 
-    // ---------- Section 1C: Slow Hold ----------
+    // ---------- 1C: Slow Hold ----------
     let holdSec = 10, holdTimer = null, holdElapsed = 0;
     document.querySelectorAll(".hold-dur").forEach(btn => {
       btn.onclick = () => {
@@ -770,7 +1166,6 @@
         holdSec = Number(btn.dataset.sec);
       };
     });
-
     const holdBtn = document.getElementById("holdBtn");
     function startHold(e) {
       e.preventDefault();
@@ -779,13 +1174,15 @@
       document.getElementById("holdStatus").textContent = "Holding calmly... keep breathing.";
       holdTimer = setInterval(() => {
         holdElapsed += 0.1;
-        const pct = Math.min(100, (holdElapsed / holdSec) * 100);
-        document.getElementById("holdBar").style.width = `${pct}%`;
+        document.getElementById("holdBar").style.width = `${Math.min(100, (holdElapsed / holdSec) * 100)}%`;
         if (holdElapsed >= holdSec) {
           clearInterval(holdTimer); holdTimer = null;
           document.getElementById("holdStatus").textContent = "Completed!";
           playChime(587, 0.7);
-          addPoints(15, "Slow hold complete");
+          state.holdCount++;
+          unlockBadge("iron_patience");
+          const reward = holdSec === 30 ? 35 : (holdSec === 20 ? 25 : 15);
+          addPoints(reward, `${holdSec}s slow hold complete`);
         }
       }, 100);
     }
@@ -793,16 +1190,15 @@
       if (!holdTimer) return;
       clearInterval(holdTimer); holdTimer = null;
       document.getElementById("holdBar").style.width = "0%";
-      document.getElementById("holdStatus").textContent = "Let go early—try again whenever you're ready.";
+      document.getElementById("holdStatus").textContent = "Let go early — try again whenever you're ready.";
     }
     holdBtn.addEventListener("mousedown", startHold);
     holdBtn.addEventListener("touchstart", startHold);
     window.addEventListener("mouseup", endHold);
     window.addEventListener("touchend", endHold);
 
-    // ---------- Section 2: Pause & Start (Mandatory Pause) ----------
+    // ---------- 2: Pause & Start ----------
     let pauseSec = 30, pauseTimer = null, currentSteps = [], currentStepIdx = 0;
-
     document.querySelectorAll(".pause-dur").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".pause-dur").forEach(b => b.classList.remove("active"));
@@ -814,22 +1210,16 @@
       btn.onclick = () => { document.getElementById("taskInput").value = btn.textContent; };
     });
 
-    function buildSteps(task) {
-      const t = task.trim();
-      return [
-        `Stand up or sit comfortably and look at what you need for "${t}".`,
-        `Do the tiniest 60-second starter action for "${t}".`,
-        `Continue for just 2 more minutes—stop if you need a breath.`,
-        `Tidy up or finish the last tiny detail of "${t}".`
-      ];
-    }
-
     document.getElementById("startPauseBtn").onclick = () => {
       const task = document.getElementById("taskInput").value.trim();
       if (!task) { toast("Type a task first"); return; }
-      currentSteps = buildSteps(task);
+      currentSteps = [
+        `Stand up or sit comfortably and look at what you need for "${task}".`,
+        `Do the tiniest 60-second starter action for "${task}".`,
+        `Continue for just 2 more minutes — stop if you need a breath.`,
+        `Tidy up or finish the last tiny detail of "${task}".`
+      ];
       currentStepIdx = 0;
-
       document.getElementById("ps-input-view").style.display = "none";
       document.getElementById("ps-pause-view").style.display = "block";
       document.getElementById("ps-steps-view").style.display = "none";
@@ -846,6 +1236,8 @@
         if (left <= 0) {
           clearInterval(pauseTimer);
           playChime(528, 0.7);
+          state.pauseCount++;
+          addPoints(15, "Mandatory pause completed");
           document.getElementById("ps-pause-view").style.display = "none";
           document.getElementById("ps-steps-view").style.display = "block";
           renderCurrentStep();
@@ -862,6 +1254,7 @@
       addPoints(10, "Tiny step done");
       currentStepIdx++;
       if (currentStepIdx >= currentSteps.length) {
+        unlockBadge("starter_spark");
         addPoints(50, "Task finished!");
         document.getElementById("ps-steps-view").style.display = "none";
         document.getElementById("ps-input-view").style.display = "block";
@@ -878,8 +1271,8 @@
       document.getElementById("ps-input-view").style.display = "block";
     };
 
-    // ---------- Section 3: Time Blindness (Guess vs. Reality) ----------
-    let tbTimer = null, tbGuessSec = 600, tbStartTs = 0, tbHalfChim = false, tbTwoMinChim = false, tbTaskName = "";
+    // ---------- 3: Time Blindness ----------
+    let tbTimer = null, tbGuessSec = 600, tbStartTs = 0, tbHalf = false, tbTwoMin = false, tbTaskName = "";
 
     function renderTbHistory() {
       const box = document.getElementById("tbHistory");
@@ -887,10 +1280,10 @@
         box.innerHTML = `<p class="muted">No completed sessions yet.</p>`;
         return;
       }
-      box.innerHTML = state.tbHistory.slice(-6).reverse().map(item => {
-        const diff = item.actualMin - item.guessMin;
-        const diffText = diff === 0 ? "spot on" : (diff > 0 ? `+${diff}m longer` : `${diff}m faster`);
-        return `<div class="log-item"><span><strong>${item.task}</strong></span><span class="muted">Guess: ${item.guessMin}m · Actual: ${item.actualMin}m (${diffText})</span></div>`;
+      box.innerHTML = state.tbHistory.slice(-6).reverse().map(i => {
+        const d = i.actualMin - i.guessMin;
+        const txt = d === 0 ? "spot on" : (d > 0 ? `+${d}m longer` : `${d}m faster`);
+        return `<div class="log-item"><span><strong>${i.task}</strong></span><span class="muted">Guess: ${i.guessMin}m · Actual: ${i.actualMin}m (${txt})</span></div>`;
       }).join("");
     }
     renderTbHistory();
@@ -900,8 +1293,7 @@
       tbTaskName = document.getElementById("tbTaskName").value.trim() || "Focus session";
       tbGuessSec = guessMin * 60;
       tbStartTs = Date.now();
-      tbHalfChim = false;
-      tbTwoMinChim = false;
+      tbHalf = false; tbTwoMin = false;
 
       document.getElementById("tb-setup").style.display = "none";
       document.getElementById("tb-result").style.display = "none";
@@ -918,7 +1310,6 @@
 
         document.getElementById("tbBar").style.width = `${pct}%`;
         if (pct <= 25) document.getElementById("tbBar").classList.add("low");
-
         if (remaining >= 0) {
           document.getElementById("tbClock").textContent = fmt(remaining);
           document.getElementById("tbHint").textContent = "Shrinking bar shows time left from your guess.";
@@ -927,15 +1318,11 @@
           document.getElementById("tbHint").textContent = "Past your guess — no stress! Keep going and hit Finish when done.";
         }
 
-        if (chimeOn && !tbHalfChim && elapsed >= tbGuessSec / 2) {
-          tbHalfChim = true;
-          playChime(440, 0.5);
-          toast("Halfway point check-in");
+        if (chimeOn && !tbHalf && elapsed >= tbGuessSec / 2) {
+          tbHalf = true; playChime(440, 0.5); toast("Halfway point check-in");
         }
-        if (chimeOn && !tbTwoMinChim && tbGuessSec > 180 && remaining <= 120 && remaining > 0) {
-          tbTwoMinChim = true;
-          playChime(523, 0.6);
-          toast("2 minutes left on your guess");
+        if (chimeOn && !tbTwoMin && tbGuessSec > 180 && remaining <= 120 && remaining > 0) {
+          tbTwoMin = true; playChime(523, 0.6); toast("2 minutes left on your guess");
         }
       };
       tick();
@@ -947,10 +1334,12 @@
       const actualMin = Math.max(1, Math.round((Date.now() - tbStartTs) / 60000));
       const guessMin = Math.round(tbGuessSec / 60);
       state.tbHistory.push({ task: tbTaskName, guessMin, actualMin });
-      save();
+      unlockBadge("time_detective");
       renderTbHistory();
       addPoints(25, "Time check complete");
-
+      if (Math.abs(actualMin - guessMin) / guessMin <= 0.2) {
+        addPoints(20, "Time sense accuracy bonus!");
+      }
       document.getElementById("tb-running").style.display = "none";
       document.getElementById("tb-setup").style.display = "block";
       const res = document.getElementById("tb-result");
@@ -964,52 +1353,39 @@
       document.getElementById("tb-setup").style.display = "block";
     };
 
-    // ---------- Section 4: Daily 3 Goals (Guilt & Burnout) ----------
+    // ---------- 4: Daily 3 ----------
     function renderGoals() {
       const list = document.getElementById("goalList");
       const capMsg = document.getElementById("goalCapMsg");
       const addBtn = document.getElementById("addGoalBtn");
+      const rem = 3 - state.dailyGoals.length;
+      capMsg.textContent = rem > 0 ? `${state.dailyGoals.length} of 3 tiny goals set for today.` : "Daily cap of 3 reached — protect your energy!";
+      addBtn.disabled = rem <= 0;
 
-      const remaining = 3 - state.dailyGoals.length;
-      if (remaining > 0) {
-        capMsg.textContent = `${state.dailyGoals.length} of 3 tiny goals set for today.`;
-        addBtn.disabled = false;
-      } else {
-        capMsg.textContent = "Daily cap of 3 reached — protect your energy and keep it light!";
-        addBtn.disabled = true;
-      }
-
-      if (!state.dailyGoals.length) {
-        list.innerHTML = `<p class="muted">No goals yet. Pick just 1 to 3 tiny things.</p>`;
-      } else {
-        list.innerHTML = state.dailyGoals.map((g, idx) => `
-          <div class="goal-item ${g.done ? "done" : ""}">
-            <span class="goal-text">${g.text}</span>
-            <div class="row" style="margin: 0;">
-              ${g.done ? `<span class="muted">Done</span>` : `<button class="success" onclick="completeGoal(${idx})">Done (+20)</button>`}
-              <button class="ghost" onclick="removeGoal(${idx})" aria-label="Remove">×</button>
-            </div>
+      list.innerHTML = state.dailyGoals.length ? state.dailyGoals.map((g, i) => `
+        <div class="goal-item ${g.done ? "done" : ""}">
+          <span class="goal-text">${g.text}</span>
+          <div class="row">
+            ${g.done ? `<span class="muted">Done</span>` : `<button class="success" onclick="completeGoal(${i})">Done (+20)</button>`}
+            <button class="ghost" onclick="removeGoal(${i})">×</button>
           </div>
-        `).join("");
-      }
+        </div>
+      `).join("") : `<p class="muted">No goals yet. Pick just 1 to 3 tiny things.</p>`;
 
-      document.getElementById("restStatus").textContent = state.restedToday
-        ? "You logged your rest for today. Great job pacing yourself!"
-        : "";
+      document.getElementById("restStatus").textContent = state.restedToday ? "You logged your rest for today. Great job pacing yourself!" : "";
     }
 
-    window.completeGoal = (idx) => {
-      if (state.dailyGoals[idx].done) return;
-      state.dailyGoals[idx].done = true;
-      addPoints(20, "Daily tiny goal complete");
+    window.completeGoal = (i) => {
+      if (state.dailyGoals[i].done) return;
+      state.dailyGoals[i].done = true;
+      addPoints(20, "Daily tiny goal done");
+      if (state.dailyGoals.length === 3 && state.dailyGoals.every(g => g.done)) {
+        unlockBadge("daily_champion");
+        addPoints(25, "All 3 daily goals completed!");
+      }
       renderGoals();
     };
-
-    window.removeGoal = (idx) => {
-      state.dailyGoals.splice(idx, 1);
-      save();
-      renderGoals();
-    };
+    window.removeGoal = (i) => { state.dailyGoals.splice(i, 1); save(); renderGoals(); };
 
     document.getElementById("addGoalBtn").onclick = () => {
       if (state.dailyGoals.length >= 3) return;
@@ -1017,21 +1393,92 @@
       if (!text) return;
       state.dailyGoals.push({ text, done: false });
       document.getElementById("goalInput").value = "";
-      save();
+      addPoints(5, "Tiny goal set");
       renderGoals();
     };
 
     document.getElementById("doneForTodayBtn").onclick = () => {
-      if (state.restedToday) {
-        toast("You already earned today's rest bonus");
-        return;
-      }
+      if (state.restedToday) { toast("You already claimed today's rest bonus"); return; }
       state.restedToday = true;
       addPoints(15, "Honored your rest limit");
       renderGoals();
     };
-
     renderGoals();
+
+    // ---------- 5: About ADHD Accordion ----------
+    const ADHD_TOPICS = [
+      {
+        id: "what",
+        title: "What is ADHD?",
+        body: "ADHD (Attention-Deficit/Hyperactivity Disorder) is a neurodevelopmental condition affecting the brain's self-regulation system — mainly attention, impulse control, and starting tasks. It is not laziness or a lack of effort."
+      },
+      {
+        id: "types",
+        title: "The 3 Common Presentations",
+        list: [
+          "Inattentive: drifting focus, losing items, forgetting steps, seeming daydreamy.",
+          "Hyperactive-Impulsive: restlessness, fidgeting, interrupting, acting before thinking.",
+          "Combined: a mix of both inattentive and hyperactive-impulsive traits."
+        ]
+      },
+      {
+        id: "ed",
+        title: "Emotional Dysregulation (Feelings & Reactions)",
+        list: [
+          "Frustration, anger, or embarrassment can spike very fast and linger longer.",
+          "Rejection Sensitivity (RSD): minor criticism can feel crushing.",
+          "Impulsive reactions: saying or doing things in the heat of the moment."
+        ]
+      },
+      {
+        id: "ef",
+        title: "Executive Dysfunction (Action & Planning)",
+        list: [
+          "Task paralysis: wanting to start but hitting an invisible mental wall.",
+          "Time blindness: struggling to feel how fast minutes are passing.",
+          "Decision freeze & burnout from trying to juggle too much at once."
+        ]
+      },
+      {
+        id: "how",
+        title: "How Stillness Helps",
+        body: "Stillness uses a simple 'Calm First, Then Start' loop: pause your nervous system with breathing or a mandatory wait timer, make time visible with a shrinking bar, break tasks into tiny 1–2 minute steps, and reward small wins without punishing missed days."
+      }
+    ];
+
+    function renderAccordion() {
+      const wrap = document.getElementById("adhdAccordion");
+      wrap.innerHTML = ADHD_TOPICS.map(t => {
+        const read = state.readTopics.includes(t.id);
+        const content = t.list ? `<ul>${t.list.map(x => `<li>${x}</li>`).join("")}</ul>` : `<p>${t.body}</p>`;
+        return `
+          <div class="acc-item" data-topic="${t.id}">
+            <button class="acc-head" onclick="toggleTopic('${t.id}')">
+              <span>${t.title}</span>
+              <span class="acc-badge ${read ? "read" : ""}">${read ? "Read ✓" : "+10 pts"}</span>
+            </button>
+            <div class="acc-body">${content}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.toggleTopic = (id) => {
+      const el = document.querySelector(`.acc-item[data-topic="${id}"]`);
+      const opening = !el.classList.contains("open");
+      document.querySelectorAll(".acc-item").forEach(i => i.classList.remove("open"));
+      if (opening) {
+        el.classList.add("open");
+        if (!state.readTopics.includes(id)) {
+          state.readTopics.push(id);
+          addPoints(10, "ADHD Guide card read");
+          if (state.readTopics.length === ADHD_TOPICS.length) unlockBadge("knowledge_seeker");
+          renderAccordion();
+          document.querySelector(`.acc-item[data-topic="${id}"]`).classList.add("open");
+        }
+      }
+    };
+    renderAccordion();
   </script>
 </body>
 </html>
