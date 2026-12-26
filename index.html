@@ -1773,8 +1773,7 @@
     };
     renderAccordion();
   </script>
-
-  <!-- FIREBASE AUTHENTICATION (Google & Email Sign-In) -->
+<!-- FIREBASE AUTH + FIRESTORE CLOUD SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -1786,6 +1785,12 @@
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB5uoesHiGRfM7duysxHWBHzlUVOn2nwP8",
@@ -1798,7 +1803,57 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
+
+    let currentUid = null;
+    let syncTimeout = null;
+
+    // Wrap the existing save() function so every change also syncs to Firestore
+    const originalSave = window.save;
+    window.save = function () {
+      if (typeof originalSave === "function") originalSave();
+      if (!currentUid) return;
+      clearTimeout(syncTimeout);
+      syncTimeout = setTimeout(async () => {
+        try {
+          const data = JSON.parse(localStorage.getItem("stillness_app_v5") || "{}");
+          await setDoc(doc(db, "users", currentUid), data, { merge: true });
+        } catch (err) {
+          console.warn("Firestore sync error:", err);
+        }
+      }, 400);
+    };
+
+    async function loadUserFromCloud(uid) {
+      try {
+        const ref = doc(db, "users", uid);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const cloudData = snap.data();
+          const localData = JSON.parse(localStorage.getItem("stillness_app_v5") || "{}");
+          const merged = Object.assign({}, localData, cloudData);
+          localStorage.setItem("stillness_app_v5", JSON.stringify(merged));
+          if (typeof window.state === "object") {
+            Object.assign(window.state, merged);
+          }
+          // Refresh visible UI
+          if (typeof renderPoints === "function") renderPoints();
+          if (typeof renderGoals === "function") renderGoals();
+          if (typeof renderTbHistory === "function") renderTbHistory();
+          if (typeof renderAccordion === "function") renderAccordion();
+          if (typeof renderCheckin === "function") renderCheckin();
+          if (typeof renderRxStats === "function") renderRxStats();
+          if (typeof applyTheme === "function") applyTheme();
+        } else {
+          // First time signing in on cloud — push current local progress up
+          const localData = JSON.parse(localStorage.getItem("stillness_app_v5") || "{}");
+          await setDoc(ref, localData, { merge: true });
+        }
+      } catch (err) {
+        console.warn("Firestore load error:", err);
+      }
+    }
 
     const authModal = document.getElementById("authModal");
     const authOpenBtn = document.getElementById("authOpenBtn");
@@ -1847,8 +1902,9 @@
 
     document.getElementById("signOutBtn").onclick = () => signOut(auth);
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
+        currentUid = user.uid;
         authOpenBtn.style.display = "none";
         userBadge.style.display = "flex";
         userName.textContent = user.displayName || user.email;
@@ -1858,11 +1914,14 @@
         } else {
           userPhoto.style.display = "none";
         }
+        await loadUserFromCloud(user.uid);
       } else {
+        currentUid = null;
         authOpenBtn.style.display = "inline-block";
         userBadge.style.display = "none";
       }
     });
   </script>
+  
 </body>
 </html>
