@@ -6,28 +6,30 @@
   <title>Stillness — Patience & Task Initiation App</title>
   <style>
     :root {
-      --bg: #090d16;
-      --bg-glow: radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.08) 38%, transparent 70%);
+      --bg: #080d17;
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(45, 212, 191, 0.14), rgba(99, 102, 241, 0.10) 40%, transparent 72%);
       --surface: #111827;
-      --surface-2: #1a2335;
-      --surface-3: #222f46;
-      --border: #28354b;
+      --surface-2: #1a2436;
+      --surface-3: #24324a;
+      --border: #2a3952;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.14);
+      --teal: #2dd4bf;
       --indigo: #6366f1;
       --indigo-soft: rgba(99, 102, 241, 0.16);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.14);
       --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --radius: 16px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
     }
 
     [data-theme="light"] {
       --bg: #f1f5f9;
-      --bg-glow: radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.10), rgba(16, 185, 129, 0.06) 38%, transparent 70%);
+      --bg-glow: radial-gradient(circle at 50% -10%, rgba(45, 212, 191, 0.12), rgba(99, 102, 241, 0.08) 40%, transparent 72%);
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --surface-3: #e2e8f0;
@@ -36,11 +38,13 @@
       --muted: #475569;
       --emerald: #059669;
       --emerald-soft: rgba(5, 150, 105, 0.12);
+      --teal: #0d9488;
       --indigo: #4f46e5;
       --indigo-soft: rgba(79, 70, 229, 0.12);
       --amber: #d97706;
       --amber-soft: rgba(217, 119, 6, 0.12);
       --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
       --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
@@ -53,11 +57,11 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
-      padding: 20px 16px 64px;
+      padding: 20px 16px 68px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .container { max-width: 860px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; }
 
     /* Focus Lock Mode */
     body.focus-lock header,
@@ -86,33 +90,49 @@
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    /* Upgraded ADHD-Friendly Breathing Logo Orb */
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #67e8f9, #6366f1 65%, #1e293b);
-      box-shadow: 0 0 18px rgba(99, 102, 241, 0.35);
+      background: conic-gradient(from 210deg, #2dd4bf, #38bdf8, #a78bfa, #fbbf24, #2dd4bf);
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.42), 0 0 8px rgba(251, 191, 36, 0.25);
+      position: relative;
       flex-shrink: 0;
+      animation: logoBreathe 4.8s ease-in-out infinite;
     }
-    .brand h1 { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-icon::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.85), rgba(56,189,248,0.45) 45%, rgba(17,24,39,0.55) 100%);
+    }
+    @keyframes logoBreathe {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: saturate(1); }
+      50% { transform: scale(1.07) rotate(18deg); filter: saturate(1.2); }
+    }
+
+    .brand h1 { font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
     .brand p { font-size: 0.8rem; color: var(--muted); }
 
-    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 
     .points-pill {
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      border: 1px solid rgba(245, 158, 11, 0.38);
       border-radius: 999px;
       padding: 7px 14px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .points-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.18); }
+    .points-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22); }
     .points-pill.pop { animation: pillPop 0.35s ease; }
     @keyframes pillPop {
       0% { transform: scale(1); }
@@ -122,7 +142,7 @@
     .pts-num { color: var(--amber); font-weight: 800; }
     .pts-rank { color: var(--emerald); font-weight: 700; font-size: 0.78rem; }
     .points-bar-wrap {
-      width: 58px;
+      width: 56px;
       height: 5px;
       background: rgba(245, 158, 11, 0.2);
       border-radius: 999px;
@@ -131,7 +151,7 @@
     .points-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      background: linear-gradient(90deg, var(--teal), var(--amber));
       transition: width 0.35s ease;
     }
 
@@ -162,6 +182,13 @@
       font-weight: 600;
     }
     button.success:hover { filter: brightness(1.08); }
+    button.amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #d97706;
+      color: #fff;
+      font-weight: 700;
+    }
+    button.amber:hover { filter: brightness(1.08); }
     button.ghost { background: transparent; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -172,7 +199,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      background: linear-gradient(135deg, var(--indigo-soft), var(--emerald-soft));
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), var(--indigo-soft));
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px 16px;
@@ -181,30 +208,31 @@
     .checkin-banner strong { font-size: 0.9rem; }
     .checkin-banner p { font-size: 0.8rem; color: var(--muted); }
 
-    /* Main Nav Tabs */
+    /* Main Nav Tabs with Animated Mini Icons */
     .main-tabs {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
+      border-radius: 15px;
+      padding: 7px;
       margin-bottom: 18px;
       box-shadow: var(--shadow);
     }
-    @media (max-width: 780px) {
-      .main-tabs { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
       .main-tabs { grid-template-columns: repeat(2, 1fr); }
     }
     .main-tab {
-      padding: 9px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 8px;
       font-size: 0.8rem;
       font-weight: 600;
       text-align: center;
-      border-radius: 10px;
+      border-radius: 11px;
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
@@ -212,9 +240,37 @@
     .main-tab:hover { color: var(--text); background: var(--surface-2); }
     .main-tab.active {
       background: var(--surface-3);
-      border-color: var(--border);
+      border-color: var(--teal);
       color: var(--text);
+      box-shadow: 0 2px 10px rgba(45, 212, 191, 0.12);
     }
+
+    /* Animated Tab Icons */
+    .tab-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .ico-breathe { animation: icoPulse 3s ease-in-out infinite; }
+    .ico-spark { animation: icoBounce 1.8s ease-in-out infinite; }
+    .ico-clock { animation: icoTick 4s steps(8) infinite; }
+    .ico-leaf { animation: icoSway 3.2s ease-in-out infinite; transform-origin: bottom center; }
+    .ico-swirl { animation: icoSpin 5s linear infinite; }
+    .ico-bag { animation: icoBob 2.4s ease-in-out infinite; }
+    .ico-user { animation: icoFloat 2.8s ease-in-out infinite; }
+    .ico-book { animation: icoGlow 2.6s ease-in-out infinite; }
+
+    @keyframes icoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+    @keyframes icoBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    @keyframes icoTick { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes icoSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+    @keyframes icoSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes icoBob { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.08) translateY(-1.5px); } }
+    @keyframes icoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    @keyframes icoGlow { 0%, 100% { filter: drop-shadow(0 0 0px rgba(99,102,241,0)); } 50% { filter: drop-shadow(0 0 5px rgba(45,212,191,0.85)); } }
 
     /* Cards */
     .card {
@@ -247,8 +303,8 @@
     .time-badge strong { color: var(--text); font-size: 0.95rem; margin-left: 6px; }
 
     .section-panel { display: none; }
-    .section-panel.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .section-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Sub-tabs */
     .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -272,7 +328,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -285,39 +341,25 @@
     }
     .opt-card .opt-title { font-size: 0.9rem; font-weight: 700; }
     .opt-card .opt-sub { font-size: 0.72rem; color: var(--muted); }
-    .opt-card.active-emerald {
-      background: var(--emerald-soft);
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
-    .opt-card.active-indigo {
-      background: var(--indigo-soft);
-      border-color: var(--indigo);
-      color: #a5b4fc;
-    }
+    .opt-card.active-emerald { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .opt-card.active-indigo { background: var(--indigo-soft); border-color: var(--indigo); color: #a5b4fc; }
     [data-theme="light"] .opt-card.active-indigo { color: var(--indigo); }
 
     /* Breathing Stage */
-    .breath-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 0 8px;
-    }
+    .breath-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 0 8px; }
     .breath-circle {
       width: 156px;
       height: 156px;
       border-radius: 50%;
-      background: radial-gradient(circle, var(--emerald-soft) 0%, transparent 72%);
-      border: 2px solid var(--emerald);
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.22) 0%, transparent 72%);
+      border: 2px solid var(--teal);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       transition: transform 1s ease-in-out;
       margin-bottom: 16px;
-      box-shadow: 0 0 28px rgba(16, 185, 129, 0.16);
+      box-shadow: 0 0 28px rgba(45, 212, 191, 0.18);
     }
     .breath-phase { font-size: 1.05rem; font-weight: 700; }
     .breath-time { font-size: 0.9rem; color: var(--muted); }
@@ -341,12 +383,7 @@
     .reaction-box.waiting { background: #5a1d22; border-color: var(--danger); color: #fff; }
     .reaction-box.go { background: var(--emerald); border-color: var(--emerald); color: #fff; }
 
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -358,7 +395,7 @@
     .stat-box .lbl { font-size: 0.74rem; color: var(--muted); }
 
     /* Inputs */
-    input[type="text"], input[type="number"], input[type="email"], input[type="password"], textarea, select {
+    input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="date"], textarea, select {
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
@@ -368,7 +405,7 @@
       font: inherit;
     }
     textarea { min-height: 84px; resize: vertical; }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--indigo); }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--teal); }
 
     .chip { font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; }
     .chip.active { background: var(--indigo-soft); border-color: var(--indigo); color: #a5b4fc; font-weight: 600; }
@@ -387,12 +424,10 @@
     .visual-timer-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, var(--emerald), var(--indigo));
+      background: linear-gradient(90deg, var(--teal), var(--indigo));
       transition: width 0.5s linear, background 0.4s ease;
     }
-    .visual-timer-fill.low {
-      background: linear-gradient(90deg, var(--amber), var(--danger));
-    }
+    .visual-timer-fill.low { background: linear-gradient(90deg, var(--amber), var(--danger)); }
 
     /* Step Card */
     .step-card {
@@ -402,7 +437,7 @@
       padding: 18px;
       margin: 12px 0;
     }
-    .step-count { font-size: 0.76rem; color: var(--emerald); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .step-count { font-size: 0.76rem; color: var(--teal); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
     .step-main { font-size: 1.08rem; font-weight: 600; margin: 6px 0 14px; }
 
     /* Daily 3 */
@@ -428,8 +463,95 @@
       font-size: 0.86rem;
       margin-top: 12px;
     }
+    .gentle-note.safe-warning {
+      background: var(--amber-soft);
+      border-left-color: var(--amber);
+    }
     .gentle-note ul { padding-left: 18px; margin-top: 6px; }
-    .gentle-note li { margin-bottom: 4px; }
+    .gentle-note li { margin-bottom: 5px; }
+
+    /* Market Grid */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) { .market-grid { grid-template-columns: 1fr; } }
+    .market-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .market-item:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .market-item.owned {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .market-top { display: flex; align-items: flex-start; gap: 12px; }
+    .market-emoji {
+      font-size: 1.9rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .market-title { font-weight: 700; font-size: 0.96rem; }
+    .market-desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .market-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .market-price { font-weight: 800; color: var(--amber); font-size: 0.9rem; }
+
+    /* Profile Card */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .profile-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: conic-gradient(from 190deg, #2dd4bf, #38bdf8, #a78bfa, #fbbf24, #2dd4bf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.3);
+    }
+    .vault-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .vault-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
 
     /* Log */
     .log-item {
@@ -471,21 +593,16 @@
       color: var(--amber);
     }
     .acc-badge.read { background: var(--emerald-soft); color: var(--emerald); }
-    .acc-body {
-      display: none;
-      padding: 0 16px 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+    .acc-body { display: none; padding: 0 16px 14px; font-size: 0.88rem; color: var(--muted); }
     .acc-item.open .acc-body { display: block; }
     .acc-body ul { padding-left: 18px; margin-top: 6px; }
     .acc-body li { margin-bottom: 4px; }
 
-    /* Rewards & Auth Modals */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.7);
+      background: rgba(2, 6, 23, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -504,12 +621,7 @@
       padding: 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-    .badges-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-    }
+    .badges-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
     @media (max-width: 480px) { .badges-grid { grid-template-columns: 1fr; } }
     .badge-card {
       background: var(--surface-2);
@@ -518,11 +630,7 @@
       padding: 12px;
       opacity: 0.55;
     }
-    .badge-card.unlocked {
-      opacity: 1;
-      border-color: var(--amber);
-      background: var(--amber-soft);
-    }
+    .badge-card.unlocked { opacity: 1; border-color: var(--amber); background: var(--amber-soft); }
     .badge-card .b-title { font-weight: 700; font-size: 0.88rem; }
     .badge-card .b-desc { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
@@ -537,7 +645,7 @@
       font-size: 0.88rem;
       padding: 10px 18px;
       border-radius: 999px;
-      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
@@ -555,9 +663,7 @@
       z-index: 400;
       animation: fall 1.2s ease-out forwards;
     }
-    @keyframes fall {
-      to { transform: translateY(220px) rotate(520deg); opacity: 0; }
-    }
+    @keyframes fall { to { transform: translateY(220px) rotate(520deg); opacity: 0; } }
     .muted { color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
@@ -570,7 +676,7 @@
 
     <header>
       <div class="brand">
-        <div class="brand-icon"></div>
+        <div class="brand-icon" title="Stillness — Calm & Dopamine-Friendly Balance"></div>
         <div>
           <h1>Stillness</h1>
           <p>Made for ADHD minds — pause first, regulate, then take one tiny step.</p>
@@ -600,13 +706,56 @@
       <button class="success" id="claimCheckinBtn">Claim +25 pts</button>
     </div>
 
+    <!-- MAIN NAVIGATION TABS WITH ANIMATED MINI ICONS -->
     <nav class="main-tabs">
-      <button class="main-tab active" data-tab="calm">1. Calm & Patience</button>
-      <button class="main-tab" data-tab="start">2. Pause & Start</button>
-      <button class="main-tab" data-tab="time">3. Time Blindness</button>
-      <button class="main-tab" data-tab="daily">4. Daily 3</button>
-      <button class="main-tab" data-tab="tools">5. Reset & Tools</button>
-      <button class="main-tab" data-tab="adhd">6. About ADHD</button>
+      <button class="main-tab active" data-tab="calm">
+        <span class="tab-ico ico-breathe">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2dd4bf" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="#2dd4bf"/></svg>
+        </span>
+        1. Calm & Patience
+      </button>
+      <button class="main-tab" data-tab="start">
+        <span class="tab-ico ico-spark">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="#fbbf24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        </span>
+        2. Pause & Start
+      </button>
+      <button class="main-tab" data-tab="time">
+        <span class="tab-ico ico-clock">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#38bdf8" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        3. Time Blindness
+      </button>
+      <button class="main-tab" data-tab="daily">
+        <span class="tab-ico ico-leaf">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="#10b981"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+        </span>
+        4. Daily 3
+      </button>
+      <button class="main-tab" data-tab="tools">
+        <span class="tab-ico ico-swirl">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#a78bfa" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </span>
+        5. Reset & Tools
+      </button>
+      <button class="main-tab" data-tab="market">
+        <span class="tab-ico ico-bag">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f59e0b" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </span>
+        6. Market
+      </button>
+      <button class="main-tab" data-tab="profile">
+        <span class="tab-ico ico-user">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f472b6" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        7. Profile
+      </button>
+      <button class="main-tab" data-tab="adhd">
+        <span class="tab-ico ico-book">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#60a5fa" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        8. About ADHD
+      </button>
     </nav>
 
     <!-- 1. CALM & PATIENCE -->
@@ -724,9 +873,7 @@
         <div id="ps-pause-view" style="display: none; text-align: center; padding: 20px 0;">
           <p class="muted">Breathe slowly. Let the urge to rush or quit pass.</p>
           <div style="font-size: 3rem; font-weight: 800; margin: 8px 0;" id="pauseCountdown">30</div>
-          <div class="visual-timer-track">
-            <div class="visual-timer-fill" id="pauseBar"></div>
-          </div>
+          <div class="visual-timer-track"><div class="visual-timer-fill" id="pauseBar"></div></div>
           <p class="muted" style="margin-top: 8px;">Micro-steps unlock at 0 (+15 pts for completing the pause).</p>
         </div>
 
@@ -771,9 +918,7 @@
         <div id="tb-running" style="display: none; text-align: center; padding: 12px 0;">
           <div class="muted" id="tbActiveTaskLabel"></div>
           <div style="font-size: 2.6rem; font-weight: 800; margin: 4px 0;" id="tbClock">10:00</div>
-          <div class="visual-timer-track">
-            <div class="visual-timer-fill" id="tbBar"></div>
-          </div>
+          <div class="visual-timer-track"><div class="visual-timer-fill" id="tbBar"></div></div>
           <p class="muted" id="tbHint">Shrinking bar shows time remaining from your guess.</p>
           <div class="row" style="justify-content: center; margin-top: 14px;">
             <button class="success" id="tbFinishBtn">I Finished! (+25 pts)</button>
@@ -790,7 +935,7 @@
       </div>
     </section>
 
-    <!-- 4. DAILY 3 (BURNOUT) -->
+    <!-- 4. DAILY 3 -->
     <section id="tab-daily" class="section-panel">
       <div class="card">
         <h2>Daily 3 Tiny Goals</h2>
@@ -819,16 +964,16 @@
         <button class="sub-tab active" data-tool="solve">Describe Problem → Solution</button>
         <button class="sub-tab" data-tool="cooloff">Draft & Cool-Off</button>
         <button class="sub-tab" data-tool="rsd">RSD Calm Reset</button>
-        <button class="sub-tab" data-tool="decide">Pick For Me</button>
+        <button class="sub-tab" data-tool="decide">Pick For Me (Safe Filter)</button>
       </div>
 
-      <!-- Tool A: Describe Problem -> Solution -->
+      <!-- Tool A: Dynamic Description-Aware Problem Solver -->
       <div id="tool-solve" class="sub-panel active">
         <div class="card">
-          <h2>Describe Your Problem → Get a Calm Solution</h2>
-          <p class="sub">Having trouble letting go of a mood or feeling instant overwhelm? Write what happened and get a clear reset plan (+15 pts).</p>
+          <h2>Describe Your Problem → Tailored Solution</h2>
+          <p class="sub">Stillness reads what you write and builds a custom 3-step calm reset plan just for your situation (+15 pts).</p>
           <div style="margin-bottom: 10px;">
-            <div class="selector-label">What's going on right now?</div>
+            <div class="selector-label">How does it feel right now?</div>
             <select id="probMood">
               <option value="mood">Can't let go of a bad mood / replaying a moment</option>
               <option value="overwhelm">Instant overwhelm (too much happening at once)</option>
@@ -838,14 +983,14 @@
           </div>
           <div style="margin-bottom: 12px;">
             <div class="selector-label">Describe it in your own words</div>
-            <textarea id="probText" placeholder="Write whatever is bothering you — nobody else sees this..."></textarea>
+            <textarea id="probText" placeholder="e.g., I'm stressed about tomorrow's math exam, or I had an argument with my friend and keep replaying it..."></textarea>
           </div>
-          <button class="primary" id="solveProbBtn">Give Me a Calm Solution</button>
+          <button class="primary" id="solveProbBtn">Give Me a Custom Solution</button>
           <div id="probSolutionBox" class="gentle-note" style="display:none; margin-top:14px;"></div>
         </div>
       </div>
 
-      <!-- Tool B: Draft & Cool-Off (Impulsive Reactions) -->
+      <!-- Tool B: Cool-Off -->
       <div id="tool-cooloff" class="sub-panel">
         <div class="card">
           <h2>Draft & Cool-Off (Impulsive Reactions)</h2>
@@ -854,13 +999,11 @@
           <div class="row" style="margin-top: 12px;">
             <button class="primary" id="cooloffStartBtn">Lock for 30s Cool-Down</button>
           </div>
-
           <div id="cooloffTimerView" style="display:none; margin-top:14px; text-align:center;">
             <div style="font-size:2.2rem; font-weight:800;" id="cooloffCount">30</div>
             <div class="visual-timer-track"><div class="visual-timer-fill" id="cooloffBar"></div></div>
             <p class="muted">Let the impulse wave pass. No rushing.</p>
           </div>
-
           <div id="cooloffReviewView" style="display:none; margin-top:14px;">
             <div class="gentle-note">
               <strong>Pause & Check:</strong>
@@ -878,7 +1021,7 @@
         </div>
       </div>
 
-      <!-- Tool C: RSD Calm Reset -->
+      <!-- Tool C: RSD Reset -->
       <div id="tool-rsd" class="sub-panel">
         <div class="card">
           <h2>RSD Calm Reset (Rejection Sensitivity)</h2>
@@ -894,35 +1037,121 @@
         </div>
       </div>
 
-      <!-- Tool D: Pick For Me (Decision Freeze) -->
+      <!-- Tool D: Smart Safe Pick For Me -->
       <div id="tool-decide" class="sub-panel">
         <div class="card">
-          <h2>Pick For Me (Decision Freeze)</h2>
-          <p class="sub">Stuck between 2 or 3 choices? Enter them and let Stillness pick one to break the freeze (+10 pts).</p>
+          <h2>Pick For Me (Smart Safety Filter)</h2>
+          <p class="sub">Stuck between 2 or 3 choices? Enter them below. Stillness automatically filters out harmful, negative, or impossible options before picking (+10 pts).</p>
           <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
             <input type="text" id="opt1" placeholder="Option 1 (e.g., Math homework)" />
             <input type="text" id="opt2" placeholder="Option 2 (e.g., Clean desk)" />
             <input type="text" id="opt3" placeholder="Option 3 (optional)" />
           </div>
-          <button class="primary" id="pickForMeBtn">Pick One For Me</button>
+          <button class="primary" id="pickForMeBtn">Pick One Safely For Me</button>
           <div id="pickResultBox" class="gentle-note" style="display:none; margin-top:14px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- 6. ABOUT ADHD -->
+    <!-- 6. MARKET (VIRTUAL ADHD REWARDS SHOP) -->
+    <section id="tab-market" class="section-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Stillness Market (Virtual Vault)</h2>
+            <p class="sub">Spend your earned Stillness Points on virtual ADHD-favorite fidgets and desk setups. Every item you buy is added to your Profile vault.</p>
+          </div>
+          <div class="time-badge">BALANCE <strong id="marketBalance" style="color:var(--amber);">0 PTS</strong></div>
+        </div>
+        <div class="gentle-note" style="margin-top:0; margin-bottom:14px;">
+          <strong>Virtual collectibles only:</strong> No real items are shipped or billed. Spending points drains your balance (down to 0 if you spend exact coins), and you always get a Buy / Cancel choice first.
+        </div>
+        <div class="market-grid" id="marketGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. PROFILE -->
+    <section id="tab-profile" class="section-panel">
+      <div class="card">
+        <div class="profile-header">
+          <div class="profile-avatar" id="profileAvatar">S</div>
+          <div>
+            <h2 id="profileDisplayName" style="margin-bottom:2px;">Stillness Explorer</h2>
+            <p class="sub" id="profileRankLine">Lvl 1 Calm Beginner · 0 PTS</p>
+            <p class="muted" id="profileBioPreview" style="margin-top:4px; font-style:italic;"></p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="selector-label">Your Name</div>
+            <input type="text" id="profName" placeholder="e.g., Hetansh" />
+          </div>
+          <div>
+            <div class="selector-label">Date of Birth</div>
+            <input type="date" id="profDob" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="selector-label">Hobbies / Interests</div>
+            <input type="text" id="profHobbies" placeholder="e.g., Coding, music, gaming, drawing..." />
+          </div>
+          <div>
+            <div class="selector-label">Favorite Calming Activity</div>
+            <input type="text" id="profCalm" placeholder="e.g., Box breathing, slow walks, lo-fi beats..." />
+          </div>
+        </div>
+        <div style="margin-bottom: 14px;">
+          <div class="selector-label">About Me / Personal Description</div>
+          <textarea id="profBio" placeholder="Write a short bio, your goals, or reminders for yourself..."></textarea>
+        </div>
+        <button class="success" id="saveProfileBtn">Save Profile</button>
+      </div>
+
+      <div class="card">
+        <h2>My Owned Market Vault</h2>
+        <p class="sub">Virtual fidgets and rewards you've unlocked with your Stillness Points.</p>
+        <div class="vault-grid" id="profileVault"><p class="muted">No items owned yet — visit the Market tab to unlock your first collectible!</p></div>
+      </div>
+    </section>
+
+    <!-- 8. ABOUT ADHD -->
     <section id="tab-adhd" class="section-panel">
       <div class="card">
         <h2>Understanding ADHD</h2>
         <p class="sub">Expand each card below to learn about ADHD, its symptoms, and its real-world effects — earn <strong>+10 pts</strong> per topic read.</p>
-
         <div id="adhdAccordion"></div>
-
         <div class="gentle-note" style="margin-top: 14px;">
           <strong>Note:</strong> Stillness is a practical habit-building tool designed to support focus, pacing, and emotional pauses. It is not medical advice, a diagnosis tool, or a substitute for professional care.
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- BUY CONFIRMATION MODAL (No alert/confirm!) -->
+  <div class="modal-backdrop" id="buyModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <h2 id="buyModalTitle">Confirm Purchase</h2>
+          <p class="sub">Virtual collectible — no real delivery.</p>
+        </div>
+        <button class="ghost" id="closeBuyBtn">Cancel</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px;">
+        <div class="market-emoji" id="buyModalEmoji">🎁</div>
+        <div>
+          <div style="font-weight:700;" id="buyModalItemName"></div>
+          <div class="muted" id="buyModalPriceLine"></div>
+        </div>
+      </div>
+      <p class="muted" id="buyModalBalanceNote" style="margin-bottom:14px;"></p>
+      <div class="row">
+        <button class="amber" id="confirmBuyBtn" style="flex:1;">Buy Now</button>
+        <button id="cancelBuyBtn" style="flex:1;">Don't Buy</button>
+      </div>
+    </div>
   </div>
 
   <!-- REWARDS & BADGES MODAL -->
@@ -938,10 +1167,8 @@
       <div class="visual-timer-track" style="height: 10px;">
         <div class="visual-timer-fill" id="modalProgressBar" style="width: 0%;"></div>
       </div>
-
       <h3 style="font-size: 0.92rem; margin-top: 16px;">Unlockable Badges</h3>
       <div class="badges-grid" id="badgesGrid"></div>
-
       <h3 style="font-size: 0.92rem; margin-top: 14px;">Recent Points Activity</h3>
       <div id="pointsLogList"><p class="muted">Earn points in any section to see your activity here.</p></div>
     </div>
@@ -957,13 +1184,10 @@
         </div>
         <button class="ghost" id="closeAuthBtn">Close</button>
       </div>
-
       <button id="googleSignInBtn" style="width:100%; padding:11px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:14px;">
         Continue with Google
       </button>
-
       <div style="text-align:center; font-size:0.76rem; color:var(--muted); margin-bottom:12px;">— or use email —</div>
-
       <div style="display:flex; flex-direction:column; gap:10px;">
         <input type="email" id="authEmail" placeholder="Email address" />
         <input type="password" id="authPassword" placeholder="Password (6+ characters)" />
@@ -979,8 +1203,8 @@
   <div id="toast"></div>
 
   <script>
-    // ---------- Persistent State ----------
-    const STORE_KEY = "stillness_app_v5";
+    // ---------- Persistent State (stillness_app_v6) ----------
+    const STORE_KEY = "stillness_app_v6";
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
     const defaultState = {
@@ -1000,10 +1224,20 @@
       restedToday: false,
       readTopics: [],
       badges: [],
-      log: []
+      log: [],
+      ownedItems: [],
+      profile: {
+        name: "",
+        dob: "",
+        hobbies: "",
+        calm: "",
+        bio: ""
+      }
     };
 
     const state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORE_KEY) || "{}"));
+    state.profile = Object.assign({}, defaultState.profile, state.profile || {});
+    if (!Array.isArray(state.ownedItems)) state.ownedItems = [];
     if (state.dailyDate !== todayStr()) {
       state.dailyDate = todayStr();
       state.checkinDone = false;
@@ -1026,7 +1260,19 @@
       { id: "daily_champion", title: "🌱 Daily Champion", desc: "Complete all 3 Daily Tiny Goals" },
       { id: "knowledge_seeker", title: "📘 Knowledge Seeker", desc: "Read all 5 About ADHD cards" },
       { id: "cool_head", title: "🧊 Cool Head", desc: "Use any Reset & Tools exercise" },
+      { id: "first_purchase", title: "🛍 Market Collector", desc: "Buy your first virtual Market item" },
       { id: "century_club", title: "🏆 Century Club", desc: "Earn 100+ total points" }
+    ];
+
+    const MARKET_ITEMS = [
+      { id: "putty", emoji: "🟢", name: "Magnetic Putty Tin", price: 50, desc: "Squishy tactile desk fidget for restless hands." },
+      { id: "cube", emoji: "🧊", name: "Infinity Cube Fidget", price: 120, desc: "Smooth flipping sensory block for deep thinking." },
+      { id: "keycap", emoji: "⌨️", name: "Silent Mechanical Keycap Switch", price: 200, desc: "Satisfying quiet clicker for focus loops." },
+      { id: "lap_pad", emoji: "🛋️", name: "Weighted Lap Pad (Virtual)", price: 450, desc: "Cozy grounding weight for calm study sessions." },
+      { id: "sunset_lamp", emoji: "🌅", name: "Sunset Projector Lamp", price: 800, desc: "Warm golden ambient glow to soothe overstimulation." },
+      { id: "lava_lamp", emoji: "🌌", name: "Galaxy Lava Lamp", price: 1500, desc: "Hypnotic floating orbs for calm breaks." },
+      { id: "headphones", emoji: "🎧", name: "Noise-Canceling Studio Headphones", price: 3000, desc: "Blocks background chaos for instant deep focus." },
+      { id: "desk_setup", emoji: "🖥️", name: "Ultimate Hyperfocus Desk Setup", price: 5000, desc: "The dream ergonomic ADHD command station." }
     ];
 
     function save() {
@@ -1034,7 +1280,7 @@
     }
 
     function launchConfetti() {
-      const colors = ["#10b981", "#6366f1", "#f59e0b", "#38bdf8", "#f472b6"];
+      const colors = ["#2dd4bf", "#38bdf8", "#a78bfa", "#fbbf24", "#10b981"];
       for (let i = 0; i < 24; i++) {
         const el = document.createElement("div");
         el.className = "confetti";
@@ -1051,7 +1297,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2400);
+      setTimeout(() => el.classList.remove("show"), 2500);
     }
 
     function unlockBadge(id) {
@@ -1068,11 +1314,13 @@
       const oldLvl = Math.floor(state.points / 100) + 1;
       state.points += n;
       state.log.unshift({ pts: n, reason, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
-      if (state.log.length > 10) state.log.pop();
+      if (state.log.length > 12) state.log.pop();
       const newLvl = Math.floor(state.points / 100) + 1;
       if (state.points >= 100) unlockBadge("century_club");
       save();
       renderPoints();
+      renderMarket();
+      renderProfile();
 
       const pill = document.getElementById("openRewardsBtn");
       pill.classList.remove("pop");
@@ -1083,19 +1331,20 @@
         launchConfetti();
         toast(`Level Up! Lvl ${newLvl} ${RANKS[Math.min(newLvl - 1, RANKS.length - 1)]}`);
       } else {
-        toast(`+${n} pts — ${reason}`);
+        toast(`${n >= 0 ? "+" : ""}${n} pts — ${reason}`);
       }
     }
 
     function renderPoints() {
-      const lvl = Math.floor(state.points / 100) + 1;
+      const lvl = Math.floor(Math.max(0, state.points) / 100) + 1;
       const rank = RANKS[Math.min(lvl - 1, RANKS.length - 1)];
-      const pct = state.points % 100;
-      document.getElementById("pointsLabel").textContent = `${state.points} PTS`;
+      const pct = Math.max(0, state.points) % 100;
+      document.getElementById("pointsLabel").textContent = `${state.points.toLocaleString()} PTS`;
       document.getElementById("levelLabel").textContent = `Lvl ${lvl} ${rank}`;
       document.getElementById("pointsBar").style.width = `${pct}%`;
-      document.getElementById("modalRankSub").textContent = `Lvl ${lvl} ${rank} — ${state.points} pts total (${100 - pct} pts to next level)`;
+      document.getElementById("modalRankSub").textContent = `Lvl ${lvl} ${rank} — ${state.points.toLocaleString()} pts total (${100 - pct} pts to next level)`;
       document.getElementById("modalProgressBar").style.width = `${pct}%`;
+      document.getElementById("marketBalance").textContent = `${state.points.toLocaleString()} PTS`;
     }
 
     // ---------- Theme ----------
@@ -1148,7 +1397,7 @@
         logBox.innerHTML = `<p class="muted">Earn points in any section to see your activity here.</p>`;
       } else {
         logBox.innerHTML = state.log.map(item =>
-          `<div class="log-item"><span><strong>+${item.pts} pts</strong> · ${item.reason}</span><span class="muted">${item.time}</span></div>`
+          `<div class="log-item"><span><strong>${item.pts >= 0 ? "+" : ""}${item.pts} pts</strong> · ${item.reason}</span><span class="muted">${item.time}</span></div>`
         ).join("");
       }
     }
@@ -1259,9 +1508,7 @@
         document.getElementById("breathTime").textContent = fmt(bRemaining);
         document.getElementById("breathTimeTop").textContent = fmt(bRemaining);
 
-        if (bElapsed % 30 === 0 && bRemaining > 0) {
-          addPoints(5, "30s breathing milestone");
-        }
+        if (bElapsed % 30 === 0 && bRemaining > 0) addPoints(5, "30s breathing milestone");
         if (bRemaining <= 0) {
           resetBreath();
           playChime(528, 0.9);
@@ -1516,9 +1763,7 @@
       unlockBadge("time_detective");
       renderTbHistory();
       addPoints(25, "Time check complete");
-      if (Math.abs(actualMin - guessMin) / guessMin <= 0.2) {
-        addPoints(20, "Time sense accuracy bonus!");
-      }
+      if (Math.abs(actualMin - guessMin) / guessMin <= 0.2) addPoints(20, "Time sense accuracy bonus!");
       document.getElementById("tb-running").style.display = "none";
       document.getElementById("tb-setup").style.display = "block";
       const res = document.getElementById("tb-result");
@@ -1584,40 +1829,120 @@
     };
     renderGoals();
 
-    // ---------- 5: Reset & Tools ----------
-    const SOLUTIONS = {
-      mood: [
-        "Name the thought: tell yourself 'This is just a looping memory/mood — not an emergency.'",
-        "Shrink the container: give yourself permission to pause thinking about it until tomorrow morning.",
-        "Change your physical state: grab a glass of water, stand up, or switch rooms for 60 seconds."
-      ],
-      overwhelm: [
-        "Brain dump is done — stop trying to hold everything in your head at once.",
-        "Pick literally ONE tiny thing from what you wrote that takes under 2 minutes.",
-        "Ignore the rest for the next 10 minutes. Everything else can wait."
-      ],
-      anger: [
-        "Do 3 slow exhales that are longer than your inhales (e.g., in for 4, out for 6).",
-        "Delay any reply or reaction for at least 5 minutes so your rational brain catches up.",
-        "Ask: 'What is the calmest move that keeps my peace?'"
-      ],
-      stuck: [
-        "Lower the bar: instead of finishing it, commit to doing just 1 tiny step for 60 seconds.",
-        "Use the '2. Pause & Start' tab to run a mandatory 30s reset before you begin.",
-        "Give yourself credit the moment you start — momentum usually follows action."
-      ]
-    };
+    // ---------- 5A: Dynamic Description-Aware Problem Solver ----------
+    function generateTailoredSolution(text, mood) {
+      const lower = text.toLowerCase();
+      const shortSnippet = text.length > 52 ? text.slice(0, 52).trim() + "…" : text;
+
+      const keywordRules = [
+        {
+          match: /(exam|test|study|homework|school|assignment|class|college|grade|quiz)/,
+          label: "School & Study Load",
+          steps: [
+            `Take one deep breath and close every tab/book unrelated to "${shortSnippet}".`,
+            `Pick just ONE tiny problem, paragraph, or flashcard and set the Time Blindness timer for 5 minutes.`,
+            `After 5 minutes, stop and give yourself credit—starting is the hardest part with ADHD.`
+          ]
+        },
+        {
+          match: /(friend|fight|argument|arguing|scold|teacher|parent|mom|dad|yell|shout|ignored|drama)/,
+          label: "Social & Conflict Reset",
+          steps: [
+            `Before replying or replaying "${shortSnippet}", give your nervous system a 3-breath cooldown (in 4s, out 6s).`,
+            `Separate facts from assumptions: write one calm sentence stating how you feel without attacking.`,
+            `Delay sending any message for 15 minutes or talk once both sides feel steadier.`
+          ]
+        },
+        {
+          match: /(sleep|tired|exhausted|burnout|insomnia|late|nap|energy)/,
+          label: "Low Energy & Fatigue",
+          steps: [
+            `Your brain isn't lazy right now—it's running on low battery regarding "${shortSnippet}".`,
+            `Drink a glass of water, dim bright screens, and step away from heavy decisions for 10 minutes.`,
+            `Do the absolute bare-minimum version of today's tasks and honor your rest.`
+          ]
+        },
+        {
+          match: /(room|mess|clean|dishes|laundry|desk|clutter|organize)/,
+          label: "Clutter & Visual Overwhelm",
+          steps: [
+            `Ignore the whole mess behind "${shortSnippet}" and zoom in on just ONE small spot (like the corner of your desk).`,
+            `Grab a bag or basket and collect only trash OR only clothes for 2 minutes—nothing else.`,
+            `Stop once the 2 minutes end so cleaning doesn't turn into a marathon.`
+          ]
+        },
+        {
+          match: /(phone|scroll|reel|tiktok|instagram|youtube|game|gaming|distract|procrastinat)/,
+          label: "Dopamine Scroll Trap",
+          steps: [
+            `Break the scroll loop around "${shortSnippet}" by physically putting your phone face-down across the room for 5 minutes.`,
+            `Stand up, stretch your shoulders, and take 3 slow breaths to reset your dopamine baseline.`,
+            `Switch to one small, hands-on starter action in the '2. Pause & Start' tab.`
+          ]
+        },
+        {
+          match: /(regret|guilt|mistake|embarrass|shame|past|sorry|ruin|fail)/,
+          label: "Guilt & Replay Loop",
+          steps: [
+            `Notice that replaying "${shortSnippet}" is an ADHD emotional loop—it hurts, but it isn't fixing the past.`,
+            `Ask: 'Would I be this harsh to a close friend who made the same mistake?'`,
+            `Pick one tiny kind action to move forward today and park this thought until tomorrow.`
+          ]
+        },
+        {
+          match: /(lonely|alone|sad|cry|depress|empty|left out|miss)/,
+          label: "Low Mood & Connection",
+          steps: [
+            `Acknowledge how heavy "${shortSnippet}" feels right now—you don't have to force yourself to be cheerful.`,
+            `Do one gentle sensory comfort: warm drink, favorite calm song, or wrapping up in a blanket.`,
+            `Send a low-pressure 'hi' or meme to someone you trust, or rest gently tonight.`
+          ]
+        }
+      ];
+
+      const matched = keywordRules.find(r => r.match.test(lower));
+      const moodNotes = {
+        mood: "Mood Anchor: Let this feeling sit in the passenger seat while you take one small physical reset.",
+        overwhelm: "Overwhelm Anchor: You do NOT need to solve all of this today—only the very next 2 minutes.",
+        anger: "Cooldown Anchor: Exhale longer than you inhale so your thinking brain comes back online.",
+        stuck: "Momentum Anchor: Lower the bar until the first step feels almost too easy to fail."
+      };
+
+      if (matched) {
+        return {
+          heading: `Custom Plan · ${matched.label}`,
+          note: moodNotes[mood] || moodNotes.overwhelm,
+          steps: matched.steps
+        };
+      }
+
+      // Dynamic fallback referencing their actual words
+      const words = text.split(/\s+/).filter(w => w.length > 3).slice(0, 3).join(", ");
+      return {
+        heading: `Custom Reset Plan for "${shortSnippet}"`,
+        note: moodNotes[mood] || moodNotes.overwhelm,
+        steps: [
+          `Pause for 20 seconds and acknowledge what you're carrying around ${words ? `(${words})` : "this moment"}.`,
+          `Split "${shortSnippet}" into two columns in your mind: 'Can control right now' vs. 'Can wait until tomorrow.'`,
+          `Choose one 2-minute step from what you CAN control, or claim rest if your tank is empty.`
+        ]
+      };
+    }
 
     document.getElementById("solveProbBtn").onclick = () => {
       const text = document.getElementById("probText").value.trim();
       if (!text) { toast("Write a few words about what's going on first"); return; }
       const mood = document.getElementById("probMood").value;
-      const steps = SOLUTIONS[mood];
+      const plan = generateTailoredSolution(text, mood);
       const box = document.getElementById("probSolutionBox");
       box.style.display = "block";
-      box.innerHTML = `<strong>Your Calm Reset Plan:</strong><ul>${steps.map(s => `<li>${s}</li>`).join("")}</ul>`;
+      box.innerHTML = `
+        <strong>${plan.heading}</strong>
+        <p style="margin:6px 0 8px; opacity:0.9;">${plan.note}</p>
+        <ul>${plan.steps.map(s => `<li>${s}</li>`).join("")}</ul>
+      `;
       unlockBadge("cool_head");
-      addPoints(15, "Problem-solving reset complete");
+      addPoints(15, "Custom problem reset generated");
     };
 
     // Tool B: Cool-Off
@@ -1680,23 +2005,177 @@
       document.getElementById("rsdStepText").textContent = RSD_PROMPTS[0];
     };
 
-    // Tool D: Pick For Me
+    // ---------- 5D: Smart Safe Filter in 'Pick For Me' ----------
+    const UNSAFE_WORDS = [
+      "abuse", "abusing", "beat", "beating", "hit", "hitting", "hurt", "hurting",
+      "fight", "fighting", "kill", "killing", "die", "suicide", "self-harm", "cut",
+      "steal", "stealing", "rob", "scream", "screaming", "yell", "yelling", "destroy",
+      "destroying", "smash", "punch", "punching", "slap", "slapping", "kick", "kicking",
+      "bully", "bullying", "threat", "swear", "cursing", "hate", "flying", "fly",
+      "teleport", "cheat", "cheating", "skip school", "run away", "burn", "break"
+    ];
+
+    function isOptionUnsafe(opt) {
+      const lower = opt.toLowerCase();
+      return UNSAFE_WORDS.some(word => {
+        const regex = new RegExp(`\\b${word}\\b`, "i");
+        return regex.test(lower);
+      });
+    }
+
     document.getElementById("pickForMeBtn").onclick = () => {
-      const opts = [
+      const rawOpts = [
         document.getElementById("opt1").value.trim(),
         document.getElementById("opt2").value.trim(),
         document.getElementById("opt3").value.trim()
       ].filter(Boolean);
-      if (opts.length < 2) { toast("Enter at least 2 options"); return; }
-      const chosen = opts[Math.floor(Math.random() * opts.length)];
+
+      if (rawOpts.length < 2) {
+        toast("Enter at least 2 options");
+        return;
+      }
+
+      const safeOpts = rawOpts.filter(opt => !isOptionUnsafe(opt));
       const box = document.getElementById("pickResultBox");
       box.style.display = "block";
-      box.innerHTML = `<strong>Start with:</strong> ${chosen} — just do the first 2 tiny minutes!`;
+
+      if (safeOpts.length === 0) {
+        box.className = "gentle-note safe-warning";
+        box.innerHTML = `
+          <strong>None of those look like safe or helpful choices right now.</strong>
+          <p style="margin-top:6px;">Let's pause for 30 seconds, drink a glass of water, and try a calm reset in the <strong>Calm & Patience</strong> tab instead!</p>
+        `;
+        playChime(440, 0.5);
+        return;
+      }
+
+      box.className = "gentle-note";
+      const chosen = safeOpts[Math.floor(Math.random() * safeOpts.length)];
+      const filteredNote = safeOpts.length < rawOpts.length
+        ? `<div class="muted" style="margin-top:6px;">(I skipped ${rawOpts.length - safeOpts.length} unsafe/unhelpful option${rawOpts.length - safeOpts.length > 1 ? "s" : ""} automatically.)</div>`
+        : "";
+      box.innerHTML = `<strong>Start with:</strong> ${chosen} — just do the first 2 tiny minutes!${filteredNote}`;
       unlockBadge("cool_head");
-      addPoints(10, "Decision freeze broken");
+      addPoints(10, "Decision freeze broken safely");
     };
 
-    // ---------- 6: About ADHD Accordion ----------
+    // ---------- 6: Custom ADHD Reward Market ----------
+    let pendingItemId = null;
+
+    function renderMarket() {
+      const grid = document.getElementById("marketGrid");
+      grid.innerHTML = MARKET_ITEMS.map(item => {
+        const owned = state.ownedItems.includes(item.id);
+        const canAfford = state.points >= item.price;
+        return `
+          <div class="market-item ${owned ? "owned" : ""}">
+            <div class="market-top">
+              <div class="market-emoji">${item.emoji}</div>
+              <div>
+                <div class="market-title">${item.name}</div>
+                <div class="market-desc">${item.desc}</div>
+              </div>
+            </div>
+            <div class="market-foot">
+              <span class="market-price">${item.price.toLocaleString()} PTS</span>
+              ${owned
+                ? `<span style="color:var(--emerald); font-weight:700; font-size:0.84rem;">Owned ✓</span>`
+                : `<button class="${canAfford ? "amber" : ""}" onclick="openBuyModal('${item.id}')" ${canAfford ? "" : "disabled"}>
+                    ${canAfford ? "Buy" : `Need ${(item.price - state.points).toLocaleString()} more`}
+                  </button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openBuyModal = (id) => {
+      const item = MARKET_ITEMS.find(x => x.id === id);
+      if (!item || state.ownedItems.includes(id)) return;
+      if (state.points < item.price) {
+        toast("Not enough points yet!");
+        return;
+      }
+      pendingItemId = id;
+      document.getElementById("buyModalEmoji").textContent = item.emoji;
+      document.getElementById("buyModalItemName").textContent = item.name;
+      document.getElementById("buyModalPriceLine").textContent = `Cost: ${item.price.toLocaleString()} PTS`;
+      const after = state.points - item.price;
+      document.getElementById("buyModalBalanceNote").textContent = `Your balance after buying will be ${after.toLocaleString()} PTS. You can cancel if you want to save your points instead.`;
+      document.getElementById("buyModal").classList.add("open");
+    };
+
+    const closeBuyModal = () => {
+      pendingItemId = null;
+      document.getElementById("buyModal").classList.remove("open");
+    };
+    document.getElementById("closeBuyBtn").onclick = closeBuyModal;
+    document.getElementById("cancelBuyBtn").onclick = closeBuyModal;
+    document.getElementById("buyModal").onclick = (e) => {
+      if (e.target.id === "buyModal") closeBuyModal();
+    };
+
+    document.getElementById("confirmBuyBtn").onclick = () => {
+      if (!pendingItemId) return;
+      const item = MARKET_ITEMS.find(x => x.id === pendingItemId);
+      if (!item || state.points < item.price) { closeBuyModal(); return; }
+      state.ownedItems.push(item.id);
+      addPoints(-item.price, `Bought ${item.name} (Virtual)`);
+      unlockBadge("first_purchase");
+      playChime(659, 0.7);
+      launchConfetti();
+      closeBuyModal();
+      renderMarket();
+      renderProfile();
+    };
+    renderMarket();
+
+    // ---------- 7: Profile Tab ----------
+    function renderProfile() {
+      const p = state.profile || {};
+      const displayName = p.name.trim() || "Stillness Explorer";
+      const initials = displayName.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "S";
+      const lvl = Math.floor(Math.max(0, state.points) / 100) + 1;
+      const rank = RANKS[Math.min(lvl - 1, RANKS.length - 1)];
+
+      document.getElementById("profileAvatar").textContent = initials;
+      document.getElementById("profileDisplayName").textContent = displayName;
+      document.getElementById("profileRankLine").textContent = `Lvl ${lvl} ${rank} · ${state.points.toLocaleString()} PTS`;
+      document.getElementById("profileBioPreview").textContent = p.bio.trim() ? `"${p.bio.trim()}"` : "Add a bio below to personalize your Stillness profile.";
+
+      document.getElementById("profName").value = p.name || "";
+      document.getElementById("profDob").value = p.dob || "";
+      document.getElementById("profHobbies").value = p.hobbies || "";
+      document.getElementById("profCalm").value = p.calm || "";
+      document.getElementById("profBio").value = p.bio || "";
+
+      const vault = document.getElementById("profileVault");
+      if (!state.ownedItems.length) {
+        vault.innerHTML = `<p class="muted">No items owned yet — visit the Market tab to unlock your first collectible!</p>`;
+      } else {
+        vault.innerHTML = state.ownedItems.map(id => {
+          const item = MARKET_ITEMS.find(x => x.id === id);
+          return item ? `<span class="vault-chip">${item.emoji} ${item.name}</span>` : "";
+        }).join("");
+      }
+    }
+
+    document.getElementById("saveProfileBtn").onclick = () => {
+      state.profile = {
+        name: document.getElementById("profName").value.trim(),
+        dob: document.getElementById("profDob").value,
+        hobbies: document.getElementById("profHobbies").value.trim(),
+        calm: document.getElementById("profCalm").value.trim(),
+        bio: document.getElementById("profBio").value.trim()
+      };
+      save();
+      renderProfile();
+      toast("Profile saved!");
+    };
+    renderProfile();
+
+    // ---------- 8: About ADHD Accordion ----------
     const ADHD_TOPICS = [
       {
         id: "what",
@@ -1773,7 +2252,8 @@
     };
     renderAccordion();
   </script>
-<!-- FIREBASE AUTH + FIRESTORE CLOUD SYNC -->
+
+  <!-- FIREBASE AUTH + FIRESTORE CLOUD SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -1809,7 +2289,6 @@
     let currentUid = null;
     let syncTimeout = null;
 
-    // Wrap the existing save() function so every change also syncs to Firestore
     const originalSave = window.save;
     window.save = function () {
       if (typeof originalSave === "function") originalSave();
@@ -1817,7 +2296,7 @@
       clearTimeout(syncTimeout);
       syncTimeout = setTimeout(async () => {
         try {
-          const data = JSON.parse(localStorage.getItem("stillness_app_v5") || "{}");
+          const data = JSON.parse(localStorage.getItem("stillness_app_v6") || "{}");
           await setDoc(doc(db, "users", currentUid), data, { merge: true });
         } catch (err) {
           console.warn("Firestore sync error:", err);
@@ -1831,14 +2310,13 @@
         const snap = await getDoc(ref);
         if (snap.exists()) {
           const cloudData = snap.data();
-          const localData = JSON.parse(localStorage.getItem("stillness_app_v5") || "{}");
+          const localData = JSON.parse(localStorage.getItem("stillness_app_v6") || "{}");
           const merged = Object.assign({}, localData, cloudData);
-          localStorage.setItem("stillness_app_v5", JSON.stringify(merged));
-          if (typeof window.state === "object") {
-            Object.assign(window.state, merged);
-          }
-          // Refresh visible UI
+          localStorage.setItem("stillness_app_v6", JSON.stringify(merged));
+          if (typeof window.state === "object") Object.assign(window.state, merged);
           if (typeof renderPoints === "function") renderPoints();
+          if (typeof renderMarket === "function") renderMarket();
+          if (typeof renderProfile === "function") renderProfile();
           if (typeof renderGoals === "function") renderGoals();
           if (typeof renderTbHistory === "function") renderTbHistory();
           if (typeof renderAccordion === "function") renderAccordion();
@@ -1846,8 +2324,7 @@
           if (typeof renderRxStats === "function") renderRxStats();
           if (typeof applyTheme === "function") applyTheme();
         } else {
-          // First time signing in on cloud — push current local progress up
-          const localData = JSON.parse(localStorage.getItem("stillness_app_v5") || "{}");
+          const localData = JSON.parse(localStorage.getItem("stillness_app_v6") || "{}");
           await setDoc(ref, localData, { merge: true });
         }
       } catch (err) {
@@ -1922,6 +2399,5 @@
       }
     });
   </script>
-  
 </body>
 </html>
